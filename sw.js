@@ -1,6 +1,6 @@
 // Barzan Archive - offline support
 // Dosyalarda degisiklik yaptiginda surum numarasini artir (v1 -> v2)
-const CACHE = 'barzan-archive-v1';
+const CACHE = 'barzan-archive-v3';
 const FILES = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const FILES = [
   "./images/barzan-snake.jpeg",
   "./images/barzan-snow-forest.jpeg",
   "./images/barzan-snow-peaks.jpeg",
+  "./images/barzan-sunset-road.jpg",
   "./images/barzan-tulip.jpeg",
   "./images/hero-bg.jpg",
   "./images/icon-192.png",

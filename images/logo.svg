@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Barzan Archive logo">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="88"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d2e"/><stop offset="1" stop-color="#2f8a6b"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="url(#sky)"/>
+    <circle cx="100" cy="66" r="28" fill="#e3b82f"/>
+    <path d="M0 132 L48 70 L70 96 L88 80 L128 132 L128 165 L0 165 Z" fill="#1f5c47"/>
+    <path d="M72 132 L138 58 L200 132 L200 165 L72 165 Z" fill="#17493a"/>
+    <path d="M48 70 L62 87 L53 84 L47 92 L41 84 L35 87 Z" fill="#ffffff"/>
+    <path d="M138 58 L155 78 L145 75 L138 84 L130 74 L122 76 Z" fill="#ffffff"/>
+    <path d="M0 126 Q50 104 100 130 T200 122 V200 H0 Z" fill="#4c9a54"/>
+    <path d="M0 150 Q55 126 112 156 T200 148 V200 H0 Z" fill="#2c7142"/>
+    <path d="M103 128 C86 142 128 150 108 164 C90 176 82 182 74 200 L134 200 C128 184 142 174 135 162 C124 148 100 144 109 128 Z" fill="#8fd3e8"/>
+  </g>
+  <circle cx="100" cy="100" r="91" fill="none" stroke="#c9a227" stroke-width="7"/>
+  <g transform="translate(47 150)">
+    <path d="M0 22 V-4" stroke="#d9efc8" stroke-width="3" fill="none"/>
+    <path d="M0 18 Q-16 14 -17 1 Q-3 3 0 14 Z M0 14 Q14 11 16 -1 Q3 0 0 10 Z" fill="#9ccf72"/>
+    <path d="M-13 -5 Q-12 -20 0 -20 Q12 -20 13 -5 L7 -10 L4 1 L0 -9 L-4 1 L-7 -10 Z" fill="#e8602c"/>
+    <path d="M0 -20 L-6 -29 L0 -25 L2 -32 L4 -24 L9 -27 L4 -19 Z" fill="#9ccf72"/>
+  </g>
+</svg>
