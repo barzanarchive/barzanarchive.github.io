@@ -1084,6 +1084,83 @@
         .section-bg-dark .listen-btn:hover, .section-bg-dark .listen-btn.playing { color: var(--dark-green); }
         .listen-btn[hidden] { display: none; }
         #tourism .memorial-gallery img { width: 100%; height: 230px; object-fit: cover; }
+    
+        /* ===== Mobile polish (phones) ===== */
+        @media (max-width: 640px) {
+            body { font-size: 15px; }
+            section { padding: 48px 16px; }
+
+            /* top bar: one slim row, languages swipe sideways */
+            .top-bar { padding: 6px 12px; gap: 6px; align-items: stretch; }
+            .top-bar-slogan { display: none; }
+            .lang-switcher { flex-wrap: nowrap; overflow-x: auto; gap: 6px; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 0; }
+            .lang-switcher::-webkit-scrollbar { display: none; }
+            .lang-btn { flex: 0 0 auto; white-space: nowrap; padding: 6px 13px; font-size: 0.82rem; }
+            .footer-content .lang-switcher { flex-wrap: wrap; overflow: visible; justify-content: center; }
+
+            /* headings */
+            .section-header { margin-bottom: 28px; }
+            .section-tag { font-size: 0.72rem; letter-spacing: 1.5px; }
+            .section-title { font-size: 1.55rem; line-height: 1.3; margin-bottom: 12px; }
+            .section-desc { font-size: 0.93rem; line-height: 1.7; }
+            .listen-btn { padding: 6px 16px; font-size: 0.85rem; margin-bottom: 14px; }
+
+            /* hero */
+            .hero { min-height: 78vh; padding: 56px 18px 70px; }
+            .hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
+            .hero-badge { font-size: 0.68rem; letter-spacing: 1px; padding: 5px 12px; margin-bottom: 16px; }
+            .hero-slogan { font-size: 1.1rem; margin-bottom: 16px; }
+            .hero p { font-size: 0.98rem; line-height: 1.7; margin-bottom: 24px; }
+            .hero-buttons { flex-direction: column; gap: 10px; width: 100%; max-width: 300px; margin: 0 auto; }
+            .hero-buttons a { width: 100%; text-align: center; padding: 13px 18px; }
+
+            /* history / geography */
+            .timeline-grid { gap: 14px; }
+            .timeline-card { padding: 20px 18px; }
+            .timeline-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+            .timeline-card p { font-size: 0.9rem; line-height: 1.65; }
+            .timeline-card:hover { transform: none; }
+            .geo-wrapper { gap: 18px; }
+
+            /* place cards */
+            .place-header { padding: 14px 16px; gap: 8px; flex-wrap: wrap; }
+            .place-header h3 { font-size: 1.08rem; }
+            .place-badge { font-size: 0.7rem; }
+            .place-body { padding: 16px; }
+            .place-body p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px; }
+            .memorial-gallery img { height: 180px; }
+            #tourism .memorial-gallery img { height: 180px; }
+            .place-map { height: 170px; }
+            .shanidar-container, .genocide-grid, .about-box { padding: 18px; gap: 20px; }
+
+            /* gallery: two columns, compact tiles */
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .gallery-item { height: 150px; border-radius: 10px; }
+            .gallery-overlay { padding: 8px 10px; background: linear-gradient(transparent 45%, rgba(15, 61, 46, 0.88)); }
+            .gallery-overlay h4 { font-size: 0.78rem; margin-bottom: 0; line-height: 1.3; }
+            .gallery-overlay span { display: none; }
+
+            /* map: swipeable cards */
+            #barzanMap { height: 340px; border-radius: 14px; }
+            .map-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+            .map-list::-webkit-scrollbar { display: none; }
+            .map-card { flex: 0 0 76%; scroll-snap-align: center; }
+            .map-card img { height: 110px; }
+            .map-card:hover { transform: none; }
+
+            /* culture / coexistence / about / footer */
+            .culture-card, .faith-card { padding: 20px 18px; }
+            .coexistence-banner { padding: 22px 18px; }
+            .author-badge { padding: 20px; }
+            footer { padding: 36px 16px 20px; }
+            .footer-content { gap: 18px; justify-content: center; text-align: center; }
+
+            /* floating buttons a little smaller */
+            .guide-fab { width: 50px; height: 50px; font-size: 22px; right: 14px; bottom: 14px; }
+            [dir="rtl"] .guide-fab { left: 14px; right: auto; }
+            .install-btn { bottom: 14px; padding: 11px 20px; font-size: 0.9rem; }
+            .guide-panel { bottom: 76px; height: min(520px, 68vh); }
+        }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f3d2e">
@@ -1686,7 +1763,7 @@
             </div>
             <div class="map-list" id="mapList">
                 <div class="map-card" data-place="village">
-                    <img src="images/memorial-main.jpg" alt="Barzan Village" loading="lazy">
+                    <img src="images/memorial-aerial.jpg" alt="Barzan Village" loading="lazy">
                     <div class="map-card-body">
                         <h4 data-i18n="village_title">Barzan Village</h4>
                         <p data-i18n="map_p1">The village that is home to the Barzani National Memorial and the museum of the three domes, in the Mergasor District of Erbil.</p>
@@ -2982,7 +3059,7 @@
         // ===== Interactive map (Leaflet, loaded on demand) =====
         (function () {
             const PLACES = [
-                { id: 'village',  lat: 36.915,     lng: 44.0419,    t: 'village_title', d: 'map_p1', img: 'images/memorial-main.jpg', icon: '🏛️' },
+                { id: 'village',  lat: 36.915,     lng: 44.0419,    t: 'village_title', d: 'map_p1', img: 'images/memorial-aerial.jpg', icon: '🏛️' },
                 { id: 'shanidar', lat: 36.831593,  lng: 44.221083,  t: 'shan_title',    d: 'map_p2', img: 'images/shanidar-cave.jpg', icon: '⛰️' },
                 { id: 'zoragvan', lat: 36.845164,  lng: 44.0759879, t: 'tour_1_title',  d: 'map_p3', img: 'images/zurgvan.jpg',       icon: '💧' },
                 { id: 'rezan',    lat: 36.86175,   lng: 44.1218669, t: 'tour_2_title',  d: 'map_p4', img: 'images/rezan.jpg',         icon: '🌊' },
@@ -3178,6 +3255,10 @@
             };
             window.updateGuideLang('en');
         });
+
+
+        // phones: close the menu after choosing a section
+        document.querySelectorAll('#nav-list a').forEach(a => a.addEventListener('click', () => document.getElementById('nav-list').classList.remove('show')));
 
         // Content appears while scrolling
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
