@@ -1,6 +1,6 @@
 // Barzan Archive - offline support
 // Dosyalarda degisiklik yaptiginda surum numarasini artir (v1 -> v2)
-const CACHE = 'barzan-archive-v5';
+const CACHE = 'barzan-archive-v6';
 const FILES = [
   "./",
   "./index.html",

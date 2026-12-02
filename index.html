@@ -1033,6 +1033,49 @@
 
         .install-btn { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 900; background: var(--gold); color: var(--dark-green); border: 0; border-radius: 30px; padding: 13px 26px; font: inherit; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); cursor: pointer; white-space: nowrap; }
         .install-btn[hidden] { display: none; }
+        @media (min-width: 993px) { nav ul { gap: 14px; } nav a { font-size: 0.84rem; } }
+
+        /* Interactive map */
+        .map-wrap { max-width: 1100px; margin: 0 auto 30px; }
+        #barzanMap { height: 460px; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md); background: #dfe8e2; direction: ltr; z-index: 1; }
+        .map-offline { text-align: center; color: var(--text-muted); margin-top: 12px; }
+        .map-list { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+        .map-card { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; }
+        .map-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .map-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .map-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .map-card h4 { color: var(--dark-green); font-size: 1.05rem; }
+        .map-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
+        .bz-pin { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .bz-pop { width: 230px; }
+        .bz-pop img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
+        .bz-pop h4 { margin: 8px 0 4px; color: var(--dark-green); font-size: 1rem; }
+        .bz-pop p { margin: 0 0 8px; font-size: 0.85rem; line-height: 1.5; color: #333; }
+        .bz-pop a { display: inline-block; background: var(--dark-green); color: #fff !important; padding: 7px 12px; border-radius: 20px; font-size: 0.8rem; text-decoration: none; }
+        @media (max-width: 600px) { #barzanMap { height: 380px; } }
+
+        /* Barzan Guide */
+        .guide-fab { position: fixed; right: 18px; bottom: 18px; z-index: 950; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--dark-green); color: #fff; font-size: 26px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.35); border: 2px solid var(--gold); }
+        .guide-panel { position: fixed; right: 18px; bottom: 86px; z-index: 960; width: min(380px, calc(100vw - 24px)); height: min(540px, 72vh); background: #fff; color: var(--text-dark); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); display: flex; flex-direction: column; overflow: hidden; }
+        .guide-panel[hidden] { display: none; }
+        .guide-head { background: var(--dark-green); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .guide-title { font-weight: 700; font-size: 1.05rem; }
+        .guide-sub { font-size: 0.75rem; opacity: 0.75; }
+        .guide-close { background: transparent; border: 0; color: #fff; font-size: 18px; cursor: pointer; padding: 4px 8px; }
+        .guide-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--cream); }
+        .guide-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 0.92rem; line-height: 1.6; }
+        .guide-msg p + p { margin-top: 8px; }
+        .guide-msg.bot { background: #fff; align-self: flex-start; box-shadow: var(--shadow-sm); }
+        .guide-msg.user { background: var(--dark-green); color: #fff; align-self: flex-end; }
+        .guide-go { display: inline-block; margin-top: 8px; color: var(--dark-green); font-weight: 700; font-size: 0.85rem; text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+        .guide-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #fff; border-top: 1px solid #e7e3d8; }
+        .guide-chips button { flex: 0 0 auto; border: 1px solid var(--gold); background: #fff; color: var(--dark-green); border-radius: 18px; padding: 5px 12px; font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+        .guide-chips button:hover { background: var(--gold); }
+        .guide-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e7e3d8; background: #fff; }
+        .guide-form input { flex: 1; min-width: 0; border: 1px solid #cfd8d2; border-radius: 20px; padding: 9px 14px; font: inherit; font-size: 0.92rem; }
+        .guide-form button { border: 0; background: var(--gold); color: var(--dark-green); font-weight: 700; border-radius: 20px; padding: 0 16px; cursor: pointer; font: inherit; font-weight: 700; }
+        [dir="rtl"] .guide-fab, [dir="rtl"] .guide-panel { right: auto; left: 18px; }
+        @media (max-width: 600px) { .guide-panel { right: 12px; left: 12px; width: auto; bottom: 84px; } [dir="rtl"] .guide-panel { left: 12px; right: 12px; } }
 
         /* Listen button (browser voice; Turkish, English, Arabic only) */
         .listen-btn { display: block; margin: 0 auto 22px; background: transparent; color: var(--dark-green); border: 2px solid var(--gold); border-radius: 30px; padding: 8px 20px; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
@@ -1090,6 +1133,7 @@
                 <li><a href="#coexistence" data-i18n="nav_coexistence">Coexistence</a></li>
                 <li><a href="#culture" data-i18n="nav_culture">Culture</a></li>
                 <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+                <li><a href="#map" data-i18n="nav_map">Map</a></li>
                 <li><a href="#about" data-i18n="nav_about">About</a></li>
             </ul>
         </nav>
@@ -1628,6 +1672,63 @@
     </section>
 
     <!-- About Section -->
+    <section id="map" class="section-bg-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="map_tag">Interactive Map</span>
+                <h2 class="section-title" data-i18n="map_title">Explore Barzan on the Map</h2>
+                <div class="section-divider"></div>
+                <p class="section-desc" data-i18n="map_subtitle">Tap a marker to see the place, a short description and directions.</p>
+            </div>
+            <div class="map-wrap">
+                <div id="barzanMap" role="region" aria-label="Barzan map"></div>
+                <p class="map-offline" id="mapOffline" hidden data-i18n="map_offline">The map needs an internet connection. The places are listed below.</p>
+            </div>
+            <div class="map-list" id="mapList">
+                <div class="map-card" data-place="village">
+                    <img src="images/memorial-main.jpg" alt="Barzan Village" loading="lazy">
+                    <div class="map-card-body">
+                        <h4 data-i18n="village_title">Barzan Village</h4>
+                        <p data-i18n="map_p1">The village that is home to the Barzani National Memorial and the museum of the three domes, in the Mergasor District of Erbil.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.915,44.0419" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
+                <div class="map-card" data-place="shanidar">
+                    <img src="images/shanidar-cave.jpg" alt="Shanidar Cave" loading="lazy">
+                    <div class="map-card-body">
+                        <h4 data-i18n="shan_title">Shanidar Cave</h4>
+                        <p data-i18n="map_p2">A world-renowned Palaeolithic cave in the Bradost mountains above the Great Zab, known for its Neanderthal burials.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.831593,44.221083" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
+                <div class="map-card" data-place="zoragvan">
+                    <img src="images/zurgvan.jpg" alt="Zoragvan Valley (Gali Zoragvan)" loading="lazy">
+                    <div class="map-card-body">
+                        <h4 data-i18n="tour_1_title">Zoragvan Valley (Gali Zoragvan)</h4>
+                        <p data-i18n="map_p3">A green valley known for its waterfall, a favourite place for summer camping.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.845164,44.0759879" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
+                <div class="map-card" data-place="rezan">
+                    <img src="images/rezan.jpg" alt="Rezan River" loading="lazy">
+                    <div class="map-card-body">
+                        <h4 data-i18n="tour_2_title">Rezan River</h4>
+                        <p data-i18n="map_p4">About 22 km southeast of Barzan, a summer area with a mild climate, a hotel and restaurants.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.86175,44.1218669" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
+                <div class="map-card" data-place="meydanok">
+                    <img src="images/meydanok.jpg" alt="Meydanok Picnic Area" loading="lazy">
+                    <div class="map-card-body">
+                        <h4 data-i18n="tour_3_title">Meydanok Picnic Area</h4>
+                        <p data-i18n="map_p5">A protected green picnic area, a favourite place for Newroz on 21 March and for spring outings.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.876784,44.409153" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="about" class="section-bg-cream">
         <div class="container">
             <div class="section-header">
@@ -1704,6 +1805,25 @@
                 tour_subtitle: "The Barzan region has many tourist places; these are the three most prominent, visited by large numbers of people.",
                 map_btn: "View on Google Maps",
                 install_app: "Install the App",
+                nav_map: "Map",
+                map_tag: "Interactive Map",
+                map_title: "Explore Barzan on the Map",
+                map_subtitle: "Tap a marker to see the place, a short description and directions.",
+                map_directions: "Directions (Google Maps)",
+                map_offline: "The map needs an internet connection. The places are listed below.",
+                map_p1: "The village that is home to the Barzani National Memorial and the museum of the three domes, in the Mergasor District of Erbil.",
+                map_p2: "A world-renowned Palaeolithic cave in the Bradost mountains above the Great Zab, known for its Neanderthal burials.",
+                map_p3: "A green valley known for its waterfall, a favourite place for summer camping.",
+                map_p4: "About 22 km southeast of Barzan, a summer area with a mild climate, a hotel and restaurants.",
+                map_p5: "A protected green picnic area, a favourite place for Newroz on 21 March and for spring outings.",
+                guide_title: "Barzan Guide",
+                guide_sub: "Answers from the archive's content",
+                guide_placeholder: "Ask about Barzan…",
+                guide_send: "Send",
+                guide_hello: "Hello! I am the Barzan Guide. Ask me about the village, the genocide, Shanidar Cave, Zoragvan, Rezan, Meydanok or Barzani culture, or tap a suggestion below.",
+                guide_fallback: "I could not find that in the archive. I can answer questions about the topics below.",
+                guide_go: "Go to section",
+                guide_app: "To use Barzan Archive like an app, tap “Install the App” on the page, or choose Install in your browser's menu. After the first visit it also opens without internet.",
                 tour_1_title: "Zoragvan Valley (Gali Zoragvan)",
                 tour_1_badge: "Waterfall",
                 tour_1_desc: "A green and refreshing valley in the Barzan–Mergasor area, known for its waterfall and cold natural water. It is especially popular in summer, when many families visit and camp. As the water is also used for drinking, visitors are kindly asked to keep it clean.",
@@ -1872,6 +1992,25 @@
                 tour_subtitle: "شوێنە گەشتیارییەکانی دەڤەری بارزان زۆرن، بەڵام ئەمانە سێ دیارترین شوێنی گەشتیاریی دەڤەرەکەن کە خەڵکێکی زۆر سەردانیان دەکەن.",
                 map_btn: "لە نەخشەی گووگڵ ببینە",
                 install_app: "ئەپەکە دابەزێنە",
+                nav_map: "نەخشە",
+                map_tag: "نەخشەی ئینتەرئەکتیڤ",
+                map_title: "بارزان لەسەر نەخشە بدۆزەرەوە",
+                map_subtitle: "دەست بدە بە نیشانەیەکەوە بۆ بینینی شوێنەکە، پێناسەیەکی کورت و ڕێنمایی.",
+                map_directions: "ڕێنمایی (نەخشەی گووگڵ)",
+                map_offline: "نەخشەکە پێویستی بە ئینتەرنێت هەیە. شوێنەکان لە خوارەوە لیست کراون.",
+                map_p1: "ئەو گوندەی مۆنۆمێنتی نیشتمانیی بارزانی و مۆزەخانەی سێ گومبەزەکەی تێدایە، لە قەزای مێرگەسۆری هەولێر.",
+                map_p2: "ئەشکەوتێکی بەناوبانگی سەردەمی بەردینی کۆن لە چیای برادۆست، بە گۆڕی نیاندەرتاڵەکانەوە ناسراوە.",
+                map_p3: "دۆڵێکی سەوز بە تاڤگەکەیەوە ناسراوە و لە هاویندا شوێنی خێوەتهەڵدانە.",
+                map_p4: "نزیکەی ٢٢ کم لە باشووری ڕۆژهەڵاتی بارزان؛ کەشێکی فێنک و ئوتێل و چێشتخانەی هەیە.",
+                map_p5: "سەیرانگەیەکی سەوزی پارێزراو؛ شوێنی دڵخوازی نەورۆزی ٢١ی ئادار و سەیرانی بەهارە.",
+                guide_title: "ڕێبەری بارزان",
+                guide_sub: "لە زانیارییەکانی ئەرشیف وەڵام دەداتەوە",
+                guide_placeholder: "دەربارەی بارزان بپرسە…",
+                guide_send: "ناردن",
+                guide_hello: "سڵاو! من ڕێبەری بارزانم. دەتوانیت دەربارەی گوند، جینۆساید، ئەشکەوتی شانەدەر، زۆرەگڤان، ڕێزان، مەیدانۆک یان کولتووری بارزان بپرسیت، یان دەست بدە بە یەکێک لە پێشنیارەکانی خوارەوە.",
+                guide_fallback: "ئەمەم لە ئەرشیفدا نەدۆزییەوە. دەتوانم دەربارەی ئەم بابەتانەی خوارەوە وەڵام بدەمەوە.",
+                guide_go: "بڕۆ بۆ بەشەکە",
+                guide_app: "بۆ بەکارهێنانی ئەرشیفی بارزان وەک ئەپ، دەست بدە بە «ئەپەکە دابەزێنە» لە پەڕەکەدا، یان لە مێنیوی وێبگەڕەکەت «دابەزاندن» هەڵبژێرە. دوای یەکەم سەردان بەبێ ئینتەرنێتیش دەکرێتەوە.",
                 tour_1_title: "گەلی زۆرەگڤان",
                 tour_1_badge: "تاڤگە",
                 tour_1_desc: "دۆڵێکی سەوز و فێنکە لە دەڤەری بارزان و مێرگەسۆر، بە تاڤگە و ئاوە ساردە سروشتییەکەی ناسراوە. بە تایبەتی لە وەرزی هاویندا خێزانێکی زۆر سەردانی دەکەن و خێوەت هەڵدەدەن. لەبەر ئەوەی ئاوەکەی بۆ خواردنەوەش بەکاردێت، تکایە لە سەردانیکەران دەکرێت پاکی ڕابگرن.",
@@ -2040,6 +2179,25 @@
                 tour_subtitle: "Barzan bölgesinde pek çok turistik yer vardır; çok sayıda insanın ziyaret ettiği en öne çıkan üçü şunlardır.",
                 map_btn: "Google Haritalar'da Gör",
                 install_app: "Uygulamayı Yükle",
+                nav_map: "Harita",
+                map_tag: "İnteraktif Harita",
+                map_title: "Barzan'ı Haritada Keşfet",
+                map_subtitle: "Bir işarete dokun; yerin fotoğrafını, kısa bilgisini ve yol tarifini gör.",
+                map_directions: "Yol tarifi (Google Maps)",
+                map_offline: "Harita için internet gerekir. Yerler aşağıda listelenmiştir.",
+                map_p1: "Barzani Ulusal Anıtı ve üç kubbeli müzenin bulunduğu köy; Erbil'in Mergasor ilçesinde.",
+                map_p2: "Bradost dağlarında, Büyük Zap'ın yukarısında, Neandertal mezarlarıyla dünyaca ünlü Paleolitik mağara.",
+                map_p3: "Şelalesiyle bilinen yeşil bir vadi; yazın kamp yapanların uğrak yeri.",
+                map_p4: "Barzan'ın yaklaşık 22 km güneydoğusunda; ılıman havası, oteli ve restoranlarıyla yazlık bölge.",
+                map_p5: "Korunan yeşil bir piknik alanı; 21 Mart Nevruz'unun ve ilkbahar gezilerinin gözde yeri.",
+                guide_title: "Barzan Rehberi",
+                guide_sub: "Arşivdeki bilgilerden cevap verir",
+                guide_placeholder: "Barzan hakkında sor…",
+                guide_send: "Gönder",
+                guide_hello: "Merhaba! Ben Barzan Rehberi'yim. Köy, soykırım, Şanidar Mağarası, Zoragvan, Rezan, Meydanok ya da Barzan kültürü hakkında sorabilirsin; aşağıdaki önerilere de dokunabilirsin.",
+                guide_fallback: "Bunu arşivde bulamadım. Aşağıdaki konular hakkında cevap verebilirim.",
+                guide_go: "Bölüme git",
+                guide_app: "Barzan Arşivi'ni uygulama gibi kullanmak için sayfadaki “Uygulamayı Yükle” düğmesine dokun ya da tarayıcı menüsünden Yükle'yi seç. İlk ziyaretten sonra internetsiz de açılır.",
                 tour_1_title: "Zoragvan Vadisi (Gali Zoragvan)",
                 tour_1_badge: "Şelale",
                 tour_1_desc: "Barzan–Mergasor bölgesinde, şelalesi ve soğuk doğal suyuyla tanınan yeşil ve serin bir vadidir. Özellikle yaz aylarında pek çok aile burayı ziyaret eder ve kamp kurar. Suyu içme suyu olarak da kullanıldığından ziyaretçilerin temiz tutmaları rica olunur.",
@@ -2208,6 +2366,25 @@
                 tour_subtitle: "الأماكن السياحية في منطقة بارزان كثيرة، وهذه أبرز ثلاثة منها يزورها عدد كبير من الناس.",
                 map_btn: "عرض على خرائط Google",
                 install_app: "تثبيت التطبيق",
+                nav_map: "الخريطة",
+                map_tag: "خريطة تفاعلية",
+                map_title: "اكتشف بارزان على الخريطة",
+                map_subtitle: "اضغط على علامة لترى المكان ووصفاً موجزاً والاتجاهات.",
+                map_directions: "الاتجاهات (خرائط جوجل)",
+                map_offline: "تحتاج الخريطة إلى اتصال بالإنترنت. الأماكن مدرجة أدناه.",
+                map_p1: "القرية التي يقع فيها النصب الوطني البارزاني ومتحف القباب الثلاث، في قضاء ميركسور بمحافظة أربيل.",
+                map_p2: "كهف عريق من العصر الحجري القديم في جبال برادوست فوق الزاب الكبير، مشهور عالمياً بمدافن إنسان النياندرتال.",
+                map_p3: "وادٍ أخضر مشهور بشلاله، ويقصده المصطافون للتخييم في الصيف.",
+                map_p4: "منطقة ريزان على بعد نحو 22 كم جنوب شرق بارزان، بمناخها المعتدل وفندقها ومطاعمها.",
+                map_p5: "منتزه أخضر محمي، وهو الوجهة المفضلة للاحتفال بنوروز في 21 آذار ولنزهات الربيع.",
+                guide_title: "دليل بارزان",
+                guide_sub: "يجيب من محتوى الأرشيف",
+                guide_placeholder: "اسأل عن بارزان…",
+                guide_send: "إرسال",
+                guide_hello: "مرحباً! أنا دليل بارزان. اسألني عن القرية أو الإبادة أو كهف شاندر أو زوراغفان أو ريزان أو ميدانوك أو ثقافة بارزان، أو اضغط على أحد الاقتراحات أدناه.",
+                guide_fallback: "لم أجد ذلك في الأرشيف. يمكنني الإجابة عن المواضيع أدناه.",
+                guide_go: "اذهب إلى القسم",
+                guide_app: "لاستخدام أرشيف بارزان كتطبيق، اضغط على «تثبيت التطبيق» في الصفحة أو اختر «تثبيت» من قائمة المتصفح. بعد الزيارة الأولى يعمل أيضاً بدون إنترنت.",
                 tour_1_title: "وادي زوراگڤان (كلي زوراگڤان)",
                 tour_1_badge: "شلال",
                 tour_1_desc: "وادٍ أخضر منعش في منطقة بارزان وميركسور، يشتهر بشلاله ومياهه الطبيعية الباردة. يشهد إقبالاً كبيراً من العائلات للتنزه والتخييم، ولا سيما في الصيف. ونظراً لاستخدام مياهه للشرب، يُرجى من الزوار الحفاظ على نظافتها.",
@@ -2376,6 +2553,25 @@
                 tour_subtitle: "د دەڤەرا بارزانێدا جهێن گەشتیاری گەلەک هەنە، بەلێ ئەڤ سێ ژ هەمیان دیارترن و خەلکەکێ گەلەک سەرەدانا وان دکەت.",
                 map_btn: "د نەخشەیا گووگلێدا ببینە",
                 install_app: "ئەپی دابەزینە",
+                nav_map: "نەخشە",
+                map_tag: "نەخشەیا ئینتەرەکتیڤ",
+                map_title: "بارزانێ ل سەر نەخشێ ببینە",
+                map_subtitle: "دەستی ل نیشانەکێ بدە دا شوێن، پێناسەیەکا کورت و ڕێنیشاندان ببینی.",
+                map_directions: "ڕێنیشاندان (نەخشەیا گووگلێ)",
+                map_offline: "نەخشە پێدڤی ب ئینتەرنێتێ هەیە. جهـ ل خوارێ هاتینە لیستکرن.",
+                map_p1: "ئەو گوندێ مۆنۆمێنتا نیشتمانیا بارزانی و مۆزەخانەیا سێ گومبەزان تێدایە، ل قەزایا مێرگەسۆرا هەولێرێ.",
+                map_p2: "ئەشکەفتەکا ناڤدار یا سەردەمێ بەردینێ کەڤن ل چیایێ برادۆستێ، ب گۆرێن نیاندەرتالان ڤە دهێتە ناسین.",
+                map_p3: "گەلییەکێ کەسک ب شەلالا خوە ڤە دهێتە ناسین و د هاڤینێدا جهێ چادرهەلدانێیە.",
+                map_p4: "نێزیکی ٢٢ کم ژ باشوورێ ڕۆژهەلاتا بارزانێ؛ کەشەکێ فێنک، ئوتێل و چێشتخانێ تێدا هەنە.",
+                map_p5: "سەیرانگەهەکا کەسکا پارێزراو؛ جهێ دلخوازێ نەورۆزا ٢١ی ئادارێ و سەیرانێن بەهارێیە.",
+                guide_title: "ڕێبەرێ بارزانێ",
+                guide_sub: "ژ زانیاریێن ئەرشیڤێ بەرسڤێ ددەت",
+                guide_placeholder: "دەربارەی بارزانێ بپرسە…",
+                guide_send: "هنارتن",
+                guide_hello: "سلاڤ! ئەز ڕێبەرێ بارزانێمە. تو دشێی دەربارەی گوند، جینۆساید، ئەشکەفتا شانەدەرێ، زۆرەگڤان، ڕێزان، مەیدانۆک یان کولتوورا بارزانێ بپرسی، یان دەستی ل یەکێ ژ پێشنیارێن خوارێ بدە.",
+                guide_fallback: "ئەز ڤێ د ئەرشیڤێدا نەدیت. ئەز دشێم دەربارەی ڤان بابەتێن خوارێ بەرسڤێ بدەم.",
+                guide_go: "بچە بەشی",
+                guide_app: "دا ئەرشیڤا بارزانێ وەک ئەپ بکاربینی، دەستی ل «ئەپی دابەزینە» د پەڕەیێدا بدە، یان ژ مێنیویا وێبگەڕێ «دابەزاندن» هەلبژێرە. پشتی سەرەدانا یەکەم ب بێ ئینتەرنێت ژی دهێتە ڤەکرن.",
                 tour_1_title: "گەلیێ زۆرەگڤان",
                 tour_1_badge: "شەلال",
                 tour_1_desc: "گەلییەکێ کەسک و فێنکە د دەڤەرا بارزان و مێرگەسۆرێدا، ب شەلال و ئاڤا سار یا سروشتی هاتیە ناسین. ب تایبەتی د وەرزێ هاڤینێدا گەلەک خێزان سەرەدانا وێ دکەن و چادرێن خوە لێ ڤەدەن. ژبەر کو ئاڤا وێ بۆ ڤەخوارنێ ژی دهێتە بکارئینان، هیڤی ژ سەرەدانکەران دهێتە کرن کو پاقژیا وێ بپارێزن.",
@@ -2550,6 +2746,9 @@
                 btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${lang}'`));
             });
             if (window.updateListenButtons) window.updateListenButtons(lang);
+            if (window.updateMapLang) window.updateMapLang(lang);
+            if (window.updateGuideLang) window.updateGuideLang(lang);
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = dict[el.getAttribute('data-i18n-ph')]; if (v) el.placeholder = v; });
         }
 
         function toggleMobileMenu() {
@@ -2761,7 +2960,7 @@
                     b.textContent = b.classList.contains('playing') ? labels[1] : labels[0];
                 });
             }
-            ['home','history','geography','places','genocide','tourism','coexistence','culture','gallery','about'].forEach(id => {
+            ['home','history','geography','places','genocide','tourism','coexistence','culture','gallery','map','about'].forEach(id => {
                 if (id === 'home') return;
                 const container = document.querySelector('#' + id + ' .container');
                 if (!container) return;
@@ -2778,6 +2977,207 @@
             speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', refresh);
             refresh();
         })();
+
+
+        // ===== Interactive map (Leaflet, loaded on demand) =====
+        (function () {
+            const PLACES = [
+                { id: 'village',  lat: 36.915,     lng: 44.0419,    t: 'village_title', d: 'map_p1', img: 'images/memorial-main.jpg', icon: '🏛️' },
+                { id: 'shanidar', lat: 36.831593,  lng: 44.221083,  t: 'shan_title',    d: 'map_p2', img: 'images/shanidar-cave.jpg', icon: '⛰️' },
+                { id: 'zoragvan', lat: 36.845164,  lng: 44.0759879, t: 'tour_1_title',  d: 'map_p3', img: 'images/zurgvan.jpg',       icon: '💧' },
+                { id: 'rezan',    lat: 36.86175,   lng: 44.1218669, t: 'tour_2_title',  d: 'map_p4', img: 'images/rezan.jpg',         icon: '🌊' },
+                { id: 'meydanok', lat: 36.876784,  lng: 44.409153,  t: 'tour_3_title',  d: 'map_p5', img: 'images/meydanok.jpg',      icon: '🌳' }
+            ];
+            let lang = 'en', map = null, markers = {}, started = false;
+            const rtl = l => l === 'ku' || l === 'bd' || l === 'ar';
+            function popupHtml(p) {
+                const d = translations[lang] || translations.en;
+                const e = translations.en;
+                const g = k => d[k] || e[k];
+                return '<div class="bz-pop" dir="' + (rtl(lang) ? 'rtl' : 'ltr') + '"><img src="' + p.img + '" alt="">' +
+                    '<h4>' + g(p.t) + '</h4><p>' + g(p.d) + '</p>' +
+                    '<a href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + g('map_directions') + '</a></div>';
+            }
+            function showOffline() {
+                const el = document.getElementById('mapOffline');
+                const m = document.getElementById('barzanMap');
+                if (el) el.hidden = false;
+                if (m) m.style.display = 'none';
+            }
+            function initMap() {
+                if (!window.L) return showOffline();
+                map = L.map('barzanMap', { scrollWheelZoom: false });
+                const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' });
+                const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17, attribution: 'Tiles &copy; Esri' });
+                osm.addTo(map);
+                L.control.layers({ 'Map': osm, 'Satellite': sat }, null, { collapsed: true }).addTo(map);
+                const pts = [];
+                PLACES.forEach(p => {
+                    const icon = L.divIcon({ className: 'bz-pin', html: '<span>' + p.icon + '</span>', iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -22] });
+                    const m = L.marker([p.lat, p.lng], { icon: icon, title: p.id }).addTo(map).bindPopup(popupHtml(p), { maxWidth: 260 });
+                    markers[p.id] = m;
+                    pts.push([p.lat, p.lng]);
+                });
+                map.fitBounds(pts, { padding: [40, 40] });
+                setTimeout(() => map.invalidateSize(), 300);
+            }
+            function loadLeaflet() {
+                if (started) return;
+                started = true;
+                if (window.L) return initMap();
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+                document.head.appendChild(css);
+                const sc = document.createElement('script');
+                sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+                sc.onload = initMap;
+                sc.onerror = showOffline;
+                document.head.appendChild(sc);
+            }
+            window.updateMapLang = function (l) {
+                lang = l;
+                PLACES.forEach(p => { if (markers[p.id]) markers[p.id].setPopupContent(popupHtml(p)); });
+            };
+            document.querySelectorAll('.map-card').forEach(card => {
+                card.addEventListener('click', e => {
+                    if (e.target.closest('a')) return;
+                    const m = markers[card.dataset.place];
+                    const mapEl = document.getElementById('barzanMap');
+                    if (m && map) {
+                        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        map.setView(m.getLatLng(), 13);
+                        m.openPopup();
+                    }
+                });
+            });
+            const sec = document.getElementById('map');
+            if (sec && 'IntersectionObserver' in window) {
+                new IntersectionObserver((en, ob) => { if (en.some(x => x.isIntersecting)) { ob.disconnect(); loadLeaflet(); } }, { rootMargin: '400px' }).observe(sec);
+            } else loadLeaflet();
+        })();
+
+        // ===== Barzan Guide: answers from the archive's own text (no AI, works offline) =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const TOPICS = [
+                { id: 'greeting', go: null, keys: ['guide_hello'], kw: ['merhaba', 'selam', 'hello', 'silav', 'سڵاو', 'مرحبا', 'سلام', 'سلاڤ', 'gunaydin', 'günaydın'] },
+                { id: 'app', go: null, keys: ['guide_app'], kw: ['uygulama', 'install', 'yukle', 'yükle', 'kurulum', 'ئەپ', 'تطبيق', 'telefon', 'phone', 'offline', 'internetsiz', 'dabezin', 'دابەزین'] },
+                { id: 'map', go: 'map', keys: ['map_subtitle'], kw: ['harita', 'xarita', 'nasil gid', 'nasıl gid', 'how to get', 'direction', 'yol tarif', 'نەخشە', 'خريطة', 'اتجاهات', 'ڕێنمایی', 'konum'] },
+                { id: 'village', go: 'places', keys: ['village_p1', 'village_p2'], kw: ['koy', 'köy', 'village', 'gund', 'گوند', 'قرية', 'yikildi', 'yıkıldı', 'yakildi', 'destroyed', 'razed', 'sixteen', 'on alti', 'وێران', 'هدمت', 'سوتن'] },
+                { id: 'domes', go: 'places', keys: ['domes_p1', 'domes_p2'], kw: ['kubbe', 'dome', 'gomb', 'گومب', 'قبة', 'قباب', 'museum', 'muze', 'müze', 'مۆزەخانە', 'متحف', 'ucgen', 'üç kubbe', 'three dome'] },
+                { id: 'memorial', go: 'places', keys: ['place_1_desc'], kw: ['anit', 'anıt', 'memorial', 'monument', 'مۆنۆمێنت', 'نصب', 'mustafa', 'mulla', 'idris', 'ملا مصطفى', 'مستەفا'] },
+                { id: 'genocide', go: 'genocide', keys: ['geno_p1', 'geno_p2', 'geno_p3'], kw: ['soykirim', 'soykırım', 'genocide', 'anfal', 'جینۆساید', 'جينوسايد', 'ابادة', 'إبادة', 'ئەنفال', 'الانفال', '1983', 'kurban', 'victim', 'قوربانی', 'ضحايا', 'mezar', 'grave', 'نوگرە', 'nugra', 'baas', 'baath', 'بەعس'] },
+                { id: 'shanidar', go: 'shanidar', keys: ['shan_p1', 'shan_p2', 'shan_item_2_desc'], kw: ['shanidar', 'sanidar', 'şanidar', 'شانەدەر', 'شاندر', 'magara', 'mağara', 'cave', 'ئەشکەوت', 'ئەشکەفت', 'كهف', 'neandertal', 'neanderthal', 'نياندرتال', 'نیاندەرتاڵ', 'solecki', 'paleolit', 'palaeolithic', 'cicek', 'çiçek', 'flower'] },
+                { id: 'zoragvan', go: 'tourism', keys: ['tour_1_desc'], kw: ['zoragvan', 'zorgevan', 'zurgvan', 'zorag', 'زۆرەگڤان', 'زوراغفان', 'selale', 'şelale', 'waterfall', 'شەلال', 'تاڤگە', 'شلال'] },
+                { id: 'rezan', go: 'tourism', keys: ['tour_2_desc'], kw: ['rezan', 'rizan', 'ڕێزان', 'ريزان', 'otel', 'hotel', 'ئوتێل', 'فندق', 'restoran', 'restaurant', 'nehir', 'river', 'ڕووبار', 'ڕوبار'] },
+                { id: 'meydanok', go: 'tourism', keys: ['tour_3_desc'], kw: ['meydanok', 'maydanok', 'مەیدانۆک', 'ميدانوك', 'newroz', 'nevruz', 'نەورۆز', 'نوروز', 'piknik', 'picnic', 'sayran', 'seyran', 'سەیران', 'سيران', 'ilkbahar', 'spring', 'بەهار', 'ربيع', '21 mart', '21 march'] },
+                { id: 'tourism', go: 'tourism', keys: ['tour_subtitle', 'tour_1_title', 'tour_2_title', 'tour_3_title'], kw: ['turist', 'tourist', 'tourism', 'gezi', 'ziyaret', 'visit', 'گەشت', 'سياح', 'سياحة', 'nereye gid', 'where to go'] },
+                { id: 'history', go: 'history', keys: ['history_subtitle', 'era_2_desc', 'era_3_desc'], kw: ['tarih', 'history', 'مێژوو', 'دیرۆک', 'تاريخ', 'sheikh', 'seyh', 'şeyh', 'شێخ', 'شيخ', 'abdul salam', 'abdulselam', 'tekke', 'tekiye', 'تەکیە', 'تكية', 'reform', 'islah', 'چاکسازی', 'اصلاح', 'إصلاح'] },
+                { id: 'geography', go: 'geography', keys: ['geo_p1', 'geo_p2', 'stat_1_desc'], kw: ['cografya', 'coğrafya', 'geography', 'جوگرافیا', 'جغرافيا', 'zab', 'zap', 'الزاب', 'iklim', 'climate', 'kis ', 'winter', 'كەشوهەوا', 'مناخ', 'mountain', 'bradost', 'برادۆست', 'برادوست', 'rakim', 'rakım', 'altitude', 'yukseklik', 'erbil', 'hewler', 'mergasor', 'ميركسور', 'مێرگەسۆر', 'nerede', 'where is'] },
+                { id: 'coexistence', go: 'coexistence', keys: ['coex_banner_desc', 'faith_2_desc', 'faith_3_desc'], kw: ['hristiyan', 'christian', 'musevi', 'yahudi', 'jewish', 'جوو', 'مسيحي', 'مەسیحی', 'کریستیان', 'يهودي', 'muslim', 'müslüman', 'موسڵمان', 'مسلم', 'religion', 'ئایین', 'coexist', 'birlikte', 'پێکەوەژیان', 'تعايش', 'din '] },
+                { id: 'culture', go: 'culture', keys: ['cult_1_desc', 'cult_2_desc', 'cult_3_desc'], kw: ['kultur', 'kültür', 'culture', 'folklor', 'folklore', 'semsol', 'şemşol', 'flute', 'ney', 'شەمشۆڵ', 'شمشال', 'kiyafet', 'kıyafet', 'clothes', 'clothing', 'جلوبەرگ', 'ملابس', '10 mart', '10 march', 'agac', 'ağaç', 'tree', 'ibex', 'dag keci', 'çevre', 'cevre', 'environment', 'ژینگە', 'بيئة', 'wildlife', 'yaban', 'ئاژەڵ'] },
+                { id: 'gallery', go: 'gallery', keys: ['gal_subtitle'], kw: ['foto', 'photo', 'picture', 'resim', 'وێنە', 'صور', 'gallery', 'galeri', 'ئەرشیف'] },
+                { id: 'about', go: 'about', keys: ['about_p1', 'about_badge_desc'], kw: ['kim yapti', 'kim yaptı', 'who made', 'who created', 'creator', 'yapimci', 'emran', 'عمران', 'developer', 'gelistir', 'proje', 'project', 'پڕۆژە', 'مشروع', 'institute', 'enstitu', 'enstitü', 'aga', 'school', 'ئاگا'] }
+            ];
+            const CHIPS = [['village', 'village_title'], ['genocide', 'nav_genocide'], ['shanidar', 'shan_title'], ['zoragvan', 'tour_1_title'], ['rezan', 'tour_2_title'], ['meydanok', 'tour_3_title'], ['culture', 'nav_culture'], ['coexistence', 'nav_coexistence'], ['map', 'nav_map']];
+            let lang = 'en';
+            const $ = id => document.getElementById(id);
+            const fab = $('guideFab'), panel = $('guidePanel'), log = $('guideLog'), chips = $('guideChips'), form = $('guideForm'), input = $('guideInput');
+            if (!fab) return;
+
+            function norm(s) {
+                s = String(s).replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟ‌]/g, '');
+                const map = { 'ı': 'i', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ئ': 'ي', 'ؤ': 'و', 'ک': 'ك', 'گ': 'ك', 'ی': 'ي', 'ە': 'ه', 'ۆ': 'و', 'ێ': 'ي', 'ڕ': 'ر', 'ڵ': 'ل', 'ڤ': 'ف', 'چ': 'ج', 'پ': 'ب', 'ژ': 'ز', 'ۊ': 'و', 'ڴ': 'ك' };
+                return s.replace(/[ıأإآٱىةئؤکگیەۆێڕڵڤچپژ]/g, c => map[c] || c);
+            }
+            const KW = TOPICS.map(t => ({ t, kws: t.kw.map(norm) }));
+            function match(q) {
+                const nq = norm(q);
+                const tokens = nq.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+                let best = null, bestScore = 0;
+                KW.forEach(({ t, kws }) => {
+                    let sc = 0;
+                    kws.forEach(k => {
+                        const kt = k.trim();
+                        if (!kt) return;
+                        const latin = /^[a-z0-9 ]+$/.test(kt);
+                        const hit = (latin && kt.length < 5 && !kt.includes(' ')) ? tokens.some(w => w.startsWith(kt)) : nq.includes(kt);
+                        if (hit) sc += kt.length;
+                    });
+                    if (sc > bestScore) { best = t; bestScore = sc; }
+                });
+                return best;
+            }
+            const dict = () => translations[lang] || translations.en;
+            const g = k => dict()[k] || translations.en[k] || '';
+
+            function addMsg(kind, paras, goId) {
+                const el = document.createElement('div');
+                el.className = 'guide-msg ' + kind;
+                paras.forEach(txt => { const p = document.createElement('p'); p.textContent = txt; el.appendChild(p); });
+                if (goId) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'guide-go';
+                    b.textContent = g('guide_go') + ' →';
+                    b.addEventListener('click', () => {
+                        const target = document.getElementById(goId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        if (window.innerWidth < 700) setOpen(false);
+                    });
+                    el.appendChild(b);
+                }
+                log.appendChild(el);
+                log.scrollTop = log.scrollHeight;
+            }
+            function answerTopic(t) {
+                addMsg('bot', t.keys.map(k => g(k)).filter(Boolean), t.go);
+            }
+            function renderChips() {
+                chips.innerHTML = '';
+                CHIPS.forEach(([id, key]) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = g(key);
+                    b.addEventListener('click', () => {
+                        addMsg('user', [g(key)]);
+                        answerTopic(TOPICS.find(t => t.id === id));
+                    });
+                    chips.appendChild(b);
+                });
+            }
+            function reset() {
+                log.innerHTML = '';
+                input.placeholder = g('guide_placeholder');
+                addMsg('bot', [g('guide_hello')]);
+                renderChips();
+            }
+            function setOpen(open) {
+                panel.hidden = !open;
+                fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+                fab.textContent = open ? '✕' : '💬';
+                if (open) input.focus({ preventScroll: true });
+            }
+            fab.addEventListener('click', () => setOpen(panel.hidden));
+            $('guideClose').addEventListener('click', () => setOpen(false));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const q = input.value.trim();
+                if (!q) return;
+                input.value = '';
+                addMsg('user', [q]);
+                const t = match(q);
+                if (t) answerTopic(t);
+                else addMsg('bot', [g('guide_fallback')]);
+            });
+            window.updateGuideLang = function (l) {
+                lang = l;
+                fab.setAttribute('aria-label', g('guide_title'));
+                reset();
+            };
+            window.updateGuideLang('en');
+        });
 
         // Content appears while scrolling
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2800,6 +3200,22 @@
             });
         }
     </script>
+<button type="button" class="guide-fab" id="guideFab" aria-expanded="false" aria-controls="guidePanel">💬</button>
+<div class="guide-panel" id="guidePanel" role="dialog" aria-label="Barzan Guide" hidden>
+    <div class="guide-head">
+        <div>
+            <div class="guide-title" data-i18n="guide_title">Barzan Guide</div>
+            <div class="guide-sub" data-i18n="guide_sub">Answers from the archive's content</div>
+        </div>
+        <button type="button" class="guide-close" id="guideClose" aria-label="Close">✕</button>
+    </div>
+    <div class="guide-log" id="guideLog" aria-live="polite"></div>
+    <div class="guide-chips" id="guideChips"></div>
+    <form class="guide-form" id="guideForm" autocomplete="off">
+        <input type="text" id="guideInput" maxlength="200" data-i18n-ph="guide_placeholder" placeholder="Ask about Barzan…">
+        <button type="submit" id="guideSend" data-i18n="guide_send">Send</button>
+    </form>
+</div>
 <button type="button" class="install-btn" id="installBtn" data-i18n="install_app" hidden>Install the App</button>
     <script>
         // Smart Barzan - step 1: installable app
