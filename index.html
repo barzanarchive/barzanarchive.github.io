@@ -2590,17 +2590,140 @@
             let currentLang = 'en';
             let playingBtn = null;
 
+            const MALE = {
+                tr: ['ahmet', 'tolga', 'cem', 'emre', 'yusuf'],
+                en: ['guy', 'ryan', 'christopher', 'davis', 'andrew', 'brian', 'eric', 'roger', 'steffan', 'william', 'david', 'mark', 'james', 'daniel', 'alex', 'tony', 'jason', 'liam', 'thomas', 'aaron', 'arthur', 'fred', 'oliver', 'rishi', 'google uk english male'],
+                ar: ['hamed', 'shakir', 'salem', 'fahed', 'tarik', 'maged', 'naayf', 'omar', 'zariyah', 'majed', 'hoda_male']
+            };
+            const FEMALE_HINT = /female|woman|yelda|emel|zira|hazel|susan|aria|jenny|michelle|sonia|libby|samantha|karen|moira|tessa|fiona|victoria|salma|zariyah|hoda|laila|amina|fatima/i;
+
             function pickVoice(code) {
-                const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(code));
-                if (!voices.length) return null;
-                return voices.find(v => /natural|online/i.test(v.name)) || voices[0];
+                const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(code));
+                if (!voices.length) return { voice: null, male: false };
+                const isMale = v => MALE[code].some(n => v.name.toLowerCase().includes(n)) && !(/zariyah|salma/i.test(v.name) && code === 'ar');
+                const natural = v => /natural|neural|online/i.test(v.name);
+                const males = voices.filter(isMale);
+                const best = males.find(natural) || males[0];
+                if (best) return { voice: best, male: true };
+                const nonFemale = voices.filter(v => !FEMALE_HINT.test(v.name));
+                return { voice: nonFemale.find(natural) || voices.find(natural) || nonFemale[0] || voices[0], male: false };
+            }
+
+            // ---- numbers, so voices say "sixty-five thousand" and not "sixty-five point zero zero zero"
+            const TR_ONES = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+            const TR_TENS = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+            function trWords(n) {
+                if (n === 0) return 'sıfır';
+                const part = (x) => {
+                    let o = '';
+                    const h = Math.floor(x / 100), t = Math.floor((x % 100) / 10), u = x % 10;
+                    if (h) o += (h > 1 ? TR_ONES[h] + ' ' : '') + 'yüz ';
+                    if (t) o += TR_TENS[t] + ' ';
+                    if (u) o += TR_ONES[u] + ' ';
+                    return o;
+                };
+                const th = Math.floor(n / 1000), rest = n % 1000;
+                let out = '';
+                if (th) out += (th > 1 ? part(th) : '') + 'bin ';
+                out += part(rest);
+                return out.trim();
+            }
+            // ---- English
+            const EN_ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+            const EN_TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+            function enBelow100(n) { return n < 20 ? EN_ONES[n] : EN_TENS[Math.floor(n / 10)] + (n % 10 ? '-' + EN_ONES[n % 10] : ''); }
+            function enBelow1000(n) {
+                const h = Math.floor(n / 100), r = n % 100;
+                return (h ? EN_ONES[h] + ' hundred' + (r ? ' ' : '') : '') + (r ? enBelow100(r) : '');
+            }
+            function enWords(n) {
+                if (n === 0) return 'zero';
+                const th = Math.floor(n / 1000), r = n % 1000;
+                return ((th ? enBelow1000(th) + ' thousand' + (r ? ' ' : '') : '') + (r ? enBelow1000(r) : '')).trim();
+            }
+            function enYear(n) {
+                if (n >= 2000 && n <= 2009) return enWords(n);
+                const hi = Math.floor(n / 100), lo = n % 100;
+                if (lo === 0) return enBelow100(hi) + ' hundred';
+                return enBelow100(hi) + ' ' + (lo < 10 ? 'oh-' + EN_ONES[lo] : enBelow100(lo));
+            }
+            function enOrdinal(n) {
+                const w = enWords(n).split(/([ -])/);
+                const last = w.pop();
+                const irregular = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+                let o = irregular[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th');
+                return w.join('') + o;
+            }
+            // ---- Arabic
+            const AR_ONES = ['', 'واحد', 'اثنين', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثني عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+            const AR_TENS = ['', '', 'عشرين', 'ثلاثين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'ثمانين', 'تسعين'];
+            const AR_HUND = ['', 'مئة', 'مئتين', 'ثلاثمئة', 'أربعمئة', 'خمسمئة', 'ستمئة', 'سبعمئة', 'ثمانمئة', 'تسعمئة'];
+            function arBelow100(n) {
+                if (n < 20) return AR_ONES[n];
+                const u = n % 10, t = Math.floor(n / 10);
+                return (u ? AR_ONES[u] + ' و' : '') + AR_TENS[t];
+            }
+            function arBelow1000(n) {
+                const h = Math.floor(n / 100), r = n % 100;
+                return [h ? AR_HUND[h] : '', r ? arBelow100(r) : ''].filter(Boolean).join(' و');
+            }
+            function arWords(n) {
+                if (n === 0) return 'صفر';
+                const th = Math.floor(n / 1000), r = n % 1000;
+                let tw = '';
+                if (th === 1) tw = 'ألف';
+                else if (th === 2) tw = 'ألفين';
+                else if (th >= 3 && th <= 10) tw = arBelow1000(th) + ' آلاف';
+                else if (th > 10) tw = arBelow1000(th) + ' ألفاً';
+                return [tw, r ? arBelow1000(r) : ''].filter(Boolean).join(' و');
+            }
+            const EN_MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+            function normalize(text, lang) {
+                let t = text;
+                // thousands separators: 65,000 / 65.000 -> 65000
+                t = t.replace(/(\d)[.,٬](\d{3})(?!\d)/g, '$1$2').replace(/(\d)[.,٬](\d{3})(?!\d)/g, '$1$2');
+                t = t.replace(/[©•]/g, ' ');
+                if (lang === 'tr') {
+                    t = t.replace(/(\d+)\s*m\+/g, '$1 metre ve üzeri').replace(/(\d+)\+/g, '$1 ve üzeri')
+                         .replace(/\bkm\b/g, 'kilometre').replace(/(\d+)-(\d+)/g, '$1 ila $2')
+                         .replace(/\b19\./g, 'on dokuzuncu').replace(/\b20\./g, 'yirminci')
+                         .replace(/\b(\d{1,5})\b(?!['’])/g, (m, d) => trWords(parseInt(d, 10)));
+                } else if (lang === 'en') {
+                    t = t.replace(/\b19th\b/g, 'nineteenth').replace(/\b20th\b/g, 'twentieth')
+                         .replace(/(\d+)\s*m\+/g, '$1 metres and above').replace(/(\d+)\+/g, '$1 plus')
+                         .replace(/\bkm\b/g, 'kilometres').replace(/(\d+)-(\d+)/g, '$1 to $2')
+                         .replace(new RegExp('\\b(' + EN_MONTHS + ')\\s+(\\d{1,2})\\b(?!\\d)', 'g'), (m, mo, d) => mo + ' the ' + enOrdinal(+d))
+                         .replace(new RegExp('\\b(\\d{1,2})\\s+(' + EN_MONTHS + ')\\b', 'g'), (m, d, mo) => 'the ' + enOrdinal(+d) + ' of ' + mo)
+                         .replace(/\b(\d{4})\b(?!\s*(?:m\b|metres))/g, (m, d) => { const n = +d; return (n >= 1100 && n <= 2099) ? enYear(n) : enWords(n); })
+                         .replace(/\b(\d{1,5})\b/g, (m, d) => enWords(+d));
+                } else if (lang === 'ar') {
+                    t = t.replace(/(\d+)\s*م\+/g, '$1 متر فأكثر').replace(/(\d+)\+/g, '$1 فأكثر')
+                         .replace(/(\d+)\s*كم/g, '$1 كيلومتر').replace(/(\d+)\s*(?:-|إلى)\s*(\d+)/g, '$1 إلى $2')
+                         .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                         .replace(/\d{1,5}/g, d => arWords(+d));
+                }
+                return t.replace(/\s+/g, ' ').trim();
+            }
+            // join all texts of a section into smooth sentence-sized chunks (fewer pauses)
+            function toChunks(parts, lang) {
+                const whole = parts.map(x => normalize(x, lang)).filter(Boolean)
+                    .map(x => /[.!?؟…:]$/.test(x) ? x : x + '.').join(' ');
+                const sentences = whole.split(/(?<=[.!?؟…])\s+/);
+                const chunks = [];
+                let cur = '';
+                sentences.forEach(sn => {
+                    if ((cur + ' ' + sn).trim().length > 230 && cur) { chunks.push(cur); cur = sn; }
+                    else cur = (cur + ' ' + sn).trim();
+                });
+                if (cur) chunks.push(cur);
+                return chunks;
             }
             function stopAll() {
                 speechSynthesis.cancel();
                 if (playingBtn) { playingBtn.classList.remove('playing'); playingBtn = null; }
                 refresh();
             }
-            function sectionTexts(section, dict) {
+            function sectionTexts(section) {
                 const out = [];
                 section.querySelectorAll('[data-i18n]').forEach(el => {
                     if (el.closest('button, a, .listen-btn, .gallery-grid')) return;
@@ -2613,17 +2736,18 @@
                 const code = VOICE_LANG[currentLang];
                 if (!code) return;
                 stopAll();
-                const texts = sectionTexts(btn.closest('section'));
-                const voice = pickVoice(code);
+                const chunks = toChunks(sectionTexts(btn.closest('section')), currentLang);
+                const pick = pickVoice(code);
                 playingBtn = btn;
                 btn.classList.add('playing');
                 refresh();
-                texts.forEach((t, i) => {
+                chunks.forEach((t, i) => {
                     const u = new SpeechSynthesisUtterance(t);
-                    u.lang = voice ? voice.lang : code;
-                    if (voice) u.voice = voice;
-                    u.rate = 0.95;
-                    if (i === texts.length - 1) u.onend = u.onerror = () => {
+                    u.lang = pick.voice ? pick.voice.lang : code;
+                    if (pick.voice) u.voice = pick.voice;
+                    u.rate = 1;
+                    u.pitch = pick.male ? 1 : 0.8;
+                    if (i === chunks.length - 1) u.onend = u.onerror = () => {
                         if (playingBtn === btn) { btn.classList.remove('playing'); playingBtn = null; refresh(); }
                     };
                     speechSynthesis.speak(u);
