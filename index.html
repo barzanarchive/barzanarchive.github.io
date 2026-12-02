@@ -1033,6 +1033,13 @@
 
         .install-btn { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 900; background: var(--gold); color: var(--dark-green); border: 0; border-radius: 30px; padding: 13px 26px; font: inherit; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); cursor: pointer; white-space: nowrap; }
         .install-btn[hidden] { display: none; }
+
+        /* Listen button (browser voice; Turkish, English, Arabic only) */
+        .listen-btn { display: block; margin: 0 auto 22px; background: transparent; color: var(--dark-green); border: 2px solid var(--gold); border-radius: 30px; padding: 8px 20px; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .listen-btn:hover, .listen-btn.playing { background: var(--gold); color: var(--dark-green); }
+        .section-bg-dark .listen-btn { color: #fff; }
+        .section-bg-dark .listen-btn:hover, .section-bg-dark .listen-btn.playing { color: var(--dark-green); }
+        .listen-btn[hidden] { display: none; }
         #tourism .memorial-gallery img { width: 100%; height: 230px; object-fit: cover; }
     </style>
     <link rel="manifest" href="manifest.json">
@@ -1058,6 +1065,7 @@
         <div class="lang-switcher">
             <button class="lang-btn active" onclick="setLanguage('en')">English</button>
             <button class="lang-btn" onclick="setLanguage('ku')">کوردی (سۆرانی)</button>
+            <button class="lang-btn" onclick="setLanguage('bd')">کوردی (بادینی)</button>
             <button class="lang-btn" onclick="setLanguage('tr')">Türkçe</button>
             <button class="lang-btn" onclick="setLanguage('ar')">العربية</button>
         </div>
@@ -1634,7 +1642,7 @@
                     <h3 class="serif-font" style="color: var(--dark-green); font-size: 1.8rem; margin-bottom: 16px;" data-i18n="about_heading">Preserving Cultural Memory</h3>
                     <p style="color: var(--text-muted); margin-bottom: 16px;" data-i18n="about_p1">Barzan Archive was established to preserve and share the rich historical, ecological and cultural heritage of Barzan. It uses digital means to protect our history and traditions and to make them accessible to researchers, students and visitors worldwide.</p>
                     <p style="color: var(--text-muted);" data-i18n="about_p2">
-                        Available in English, Kurdish (Sorani), Turkish, and Arabic to ensure universal accessibility.
+                        Available in English, Kurdish (Sorani and Badini), Turkish, and Arabic to ensure universal accessibility.
                     </p>
                 </div>
                 <div class="author-badge">
@@ -1660,6 +1668,7 @@
                 <div class="lang-switcher">
                     <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
                     <button class="lang-btn" onclick="setLanguage('ku')">کوردی</button>
+                    <button class="lang-btn" onclick="setLanguage('bd')">بادینی</button>
                     <button class="lang-btn" onclick="setLanguage('tr')">TR</button>
                     <button class="lang-btn" onclick="setLanguage('ar')">عربي</button>
                 </div>
@@ -1843,7 +1852,7 @@
                 about_subtitle: "Documenting and preserving the story of a homeland through digital innovation.",
                 about_heading: "Preserving Cultural Memory",
                 about_p1: "Barzan Archive was established to preserve and share the rich historical, ecological and cultural heritage of Barzan. It uses digital means to protect our history and traditions and to make them accessible to researchers, students and visitors worldwide.",
-                about_p2: "Available in English, Kurdish (Sorani), Turkish, and Arabic to ensure universal accessibility.",
+                about_p2: "Available in English, Kurdish (Sorani and Badini), Turkish, and Arabic to ensure universal accessibility.",
                 about_badge_title: "Project Creator",
                 about_badge_desc: "This website was developed by Emran Ezzat Hasko, an IT student at Aga Non-Governmental Institute, with the aim of preserving our culture and history.",
                 about_badge_sub: "© 2026 Barzan Archive — The Story of a Homeland.",
@@ -2011,7 +2020,7 @@
                 about_subtitle: "بەڵگەنامەکردنی چیرۆکی نیشتمان لەڕێگەی داهێنانی دیجیتاڵییەوە.",
                 about_heading: "پاراستنی یادەوەریی کولتووری",
                 about_p1: "ئەرشیفی بارزان دروستکراوە بۆ پاراستن و گەیاندنی میراتی مێژوویی، ژینگەیی و کولتووری دەوڵەمەندی بارزان. ئامانج ئەوەیە لەڕێگەی تەکنەلۆجیاوە مێژوو و نەریتەکانمان بۆ توێژەران و خەڵکی جیهان بپارێزین.",
-                about_p2: "بە زمانەکانی کوردی (سۆرانی)، ئینگلیزی، تورکی و عەرەبی بەردەستە.",
+                about_p2: "بە زمانەکانی کوردی (سۆرانی و بادینی)، ئینگلیزی، تورکی و عەرەبی بەردەستە.",
                 about_badge_title: "دروستکەری پڕۆژە",
                 about_badge_desc: "ئەم وێبسایتە لەلایەن عمران عزەت حسکۆ، قوتابیی بەشی IT لە پەیمانگەی ئاگا ناحکومی (Aga Non-Governmental Institute)، دروستکراوە بۆ پاراستنی کولتوور و مێژوو.",
                 about_badge_sub: "© ٢٠٢٦ ئەرشیفی بارزان — چیرۆکی نیشتمانێک.",
@@ -2179,7 +2188,7 @@
                 about_subtitle: "Dijital yeniliklerle bir memleketin hikayesini belgelemek ve korumak.",
                 about_heading: "Kültürel Hafızayı Korumak",
                 about_p1: "Barzan Arşivi, Barzan'ın zengin tarihi, ekolojik ve kültürel mirasını korumak ve paylaşmak amacıyla kurulmuştur. Tarihimizi ve geleneklerimizi dijital yollarla korumayı; araştırmacıların, öğrencilerin ve dünyanın her yerinden ziyaretçilerin erişimine sunmayı hedefler.",
-                about_p2: "Evrensel erişim sağlamak için İngilizce, Kürtçe (Sorani), Türkçe ve Arapça dillerinde mevcuttur.",
+                about_p2: "Evrensel erişim sağlamak için İngilizce, Kürtçe (Sorani ve Badini), Türkçe ve Arapça dillerinde mevcuttur.",
                 about_badge_title: "Projeyi Hazırlayan",
                 about_badge_desc: "Bu web sitesi, kültürümüzü ve tarihimizi korumak amacıyla Aga Non-Governmental Institute Bilişim (IT) öğrencisi Emran Ezzat Hasko tarafından hazırlanmıştır.",
                 about_badge_sub: "© 2026 Barzan Archive — Bir Memleketin Hikayesi.",
@@ -2347,20 +2356,188 @@
                 about_subtitle: "توثيق وحفظ حكاية الوطن من خلال الابتكار الرقمي.",
                 about_heading: "الحفاظ على الذاكرة الثقافية",
                 about_p1: "تأسس أرشيف بارزان لحماية ومشاركة التراث التاريخي والبيئي والثقافي الغني لبارزان. صُمم لحماية تاريخنا وتقاليدنا بالطرق الرقمية للباحثين والطلاب والزوار.",
-                about_p2: "متاح باللغات الإنجليزية والكردية (السورانية) والتركية والعربية لضمان الإتاحة الشاملة.",
+                about_p2: "متاح باللغات الإنجليزية والكردية (السورانية والبادينانية) والتركية والعربية لضمان الإتاحة الشاملة.",
                 about_badge_title: "معدّ المشروع",
                 about_badge_desc: "تم إنتاج هذا الموقع بواسطة عمران عزت حسكو، طالب تكنولوجيا المعلومات (IT) في معهد Aga Non-Governmental Institute، لحماية ثقافتنا وتاريخنا.",
                 about_badge_sub: "© 2026 أرشيف بارزان — حكاية وطن.",
                 footer_slogan: "حكاية وطن",
                 footer_rights: "© 2026 أرشيف بارزان. جميع الحقوق محفوظة."
+            },
+            bd: {
+                slogan: "چیرۆکا وەلاتەکی",
+                nav_home: "سەرەکی",
+                nav_history: "دیرۆک",
+                nav_geography: "جوگرافیا",
+                nav_places: "جهێن دیرۆکی",
+                nav_genocide: "جینۆسایدا بارزانێ",
+                nav_tourism: "جهێن گەشتیاری",
+                tour_tag: "سروشتی بناسە",
+                tour_title: "جهێن گەشتیاری",
+                tour_subtitle: "د دەڤەرا بارزانێدا جهێن گەشتیاری گەلەک هەنە، بەلێ ئەڤ سێ ژ هەمیان دیارترن و خەلکەکێ گەلەک سەرەدانا وان دکەت.",
+                map_btn: "د نەخشەیا گووگلێدا ببینە",
+                install_app: "ئەپی دابەزینە",
+                tour_1_title: "گەلیێ زۆرەگڤان",
+                tour_1_badge: "شەلال",
+                tour_1_desc: "گەلییەکێ کەسک و فێنکە د دەڤەرا بارزان و مێرگەسۆرێدا، ب شەلال و ئاڤا سار یا سروشتی هاتیە ناسین. ب تایبەتی د وەرزێ هاڤینێدا گەلەک خێزان سەرەدانا وێ دکەن و چادرێن خوە لێ ڤەدەن. ژبەر کو ئاڤا وێ بۆ ڤەخوارنێ ژی دهێتە بکارئینان، هیڤی ژ سەرەدانکەران دهێتە کرن کو پاقژیا وێ بپارێزن.",
+                tour_2_title: "ڕوبارێ ڕێزانێ",
+                tour_2_badge: "ڕوبار",
+                tour_2_desc: "ناڤچەیا ڕوبارێ ڕێزانێ نێزیکی ٢٢ کیلۆمەتران ژ باشوورێ ڕۆژهەلاتا بارزانێ ڤە دویرە و بلندیا وێ نێزیکی ١٢٠٠ مەتران. د مەهێن هاڤینێدا گەلەک گەشتیار بۆ خوەشیا کەشێ وێ یێ فێنک و کانیێن وێ یێن خوەش دهێنە ڤێرێ. هەروەسا د ڕێزانێدا خزمەتگوزاریا ئوتێل و چێشتخانێ هەیە.",
+                tour_3_title: "سەیرانگەها مەیدانۆکێ",
+                tour_3_badge: "سەیرانگەه",
+                tour_3_desc: "سەیرانگەهەکا کەسک و دەولەمەندە ب جۆرێن دارا، د ناڤبەرا مێرگەسۆر و سۆراندا دکەڤیت. ناڤچەکا پارێزراوە و راڤکرن و بڕینا دارا تێدا قەدەغەیە. هەر سالەکێ د ٢١ی ئادارێدا، جەژنا نەورۆزێ، و د درێژاهیا وەرزێ بەهارێدا، خەلکەکێ گەلەک بۆ سەیرانێ دچنە مەیدانۆکێ.",
+                nav_shanidar: "ئەشکەفتا شانەدەرێ",
+                nav_coexistence: "پێکڤەژیان",
+                nav_culture: "کولتوور",
+                nav_gallery: "ئەرشیڤا وێنەیان",
+                nav_about: "دەربارە",
+                hero_badge: "میراتا دیجیتال و بیرهاتنا کولتووری",
+                slogan_full: '"چیرۆکا وەلاتەکی"',
+                hero_desc: "ئەرشیڤەکا دیرۆکی و کولتووریا ئینتەرەکتیڤ کو تایبەت بۆ دەڤەرا بارزانێ هاتیە چێکرن: ژ ئەشکەفتێن کەڤن و لووتکەیێن بلندێن زاگرۆسێ هەتا درێژاهیا سالان ژ پاراستنا ژینگەهێ و پێکڤەژیانا ئایینی.",
+                btn_explore: "ب ئەرشیڤێدا بگەڕە",
+                btn_genocide: "جینۆسایدا بارزانێ",
+                history_tag: "تۆمارا خوەڕاگریێ",
+                history_title: "دیرۆکا دەڤەرا بارزانێ",
+                history_subtitle: "دەڤەرا بارزانێ، کو هەزاران سالانە دیرۆکەکا هەی، وەک هێمایەکێ خوەڕاگری، هشیارییا ڕۆحی و چاکسازیا جڤاکی د کوردستان و مێزۆپۆتامیایێدا دهێتە ناسین.",
+                era_1_date: "٦٥,٠٠٠+ سال بەری نوکە",
+                era_1_title: "ڕەگێن سەرەتایی",
+                era_1_desc: "ئاکنجیبوونا مرۆڤان د دەڤەرا بارزانێدا دزڤڕیتەڤە بۆ سەردەمێ بەردینێ ناڤین، کو ب ئێسکێن نیاندەرتالان و جهێن ئەشکەفتا شانەدەرێ هاتیە سەلماندن.",
+                era_2_date: "سەدەیا ١٩",
+                era_2_title: "تەکیا بارزانێ و چاکسازی",
+                era_2_desc: "د سەردەمێ شێخ عەبدولسەلامێ یەکەم و شێخ محەمەدیدا، بارزان بوو ناڤەندەکێ ڕێنیشاندانا ڕۆحی، دادپەروەریا جڤاکی و چاکسازیێ کو هۆز و ئایینێن جودا کۆمکرن.",
+                era_3_date: "دەستپێکا سەدەیا ٢٠",
+                era_3_title: "شێخ عەبدولسەلامێ دووەم",
+                era_3_desc: "پێشەنگێ چاکسازییێن مەزنێن جڤاکی و ژینگەهی و سیاسی بوو: قەدەغەکرنا ژنبژنێ ب زۆر، پاراستنا دارستانان و بەرگریکرن ژ مافێن زمانی و کولتووری.",
+                era_4_date: "سەردەمێ نوی",
+                era_4_title: "خوەڕاگری و ئاڤاکرنەڤە",
+                era_4_desc: "سەرەڕای هێرشێن وێرانکەر و جینۆسایدا ئەنفالا ١٩٨٣، خەلکێ بارزانێ وەلاتێ خوە ئاڤاکرەڤە و کرە سەمبۆلا ئازادی، پەروەردە و پاراستنا ژینگەهێ.",
+                geo_tag: "جهـ و ژینگەه",
+                geo_title: "جوگرافیایا چیایێن زاگرۆسێ",
+                geo_subtitle: "سروشتەکێ دلڕەفێنە ژ زنجیرەچیایێن بلند، دۆلێن قووڵ، کانیێن خوەش و ئاژەلێن چیایی.",
+                geo_heading: "پەناگەها زێیێ مەزن",
+                geo_p1: "دەڤەرا بارزانێ ژێر قەزایا مێرگەسۆرێ یە ل باکوورێ هەولێرێ، ب سنوورێن چیایێن سەخت و ب ڕوبارێ زێیێ مەزن ڤە هاتیە دەورگرتن.",
+                geo_p2: "کەشوهەوایا ناڤچێ زڤستانێن چیایی یێن سەخت و ب بەفرە، پشتی وان بەهارەکا فێنک و هاڤینەکا خوەش دهێت، کو دارستانێن بەڕووی و گۆمێن سروشتی دپارێزیت.",
+                stat_1_title: "بلندی و ڕوویەر",
+                stat_1_desc: "لووتکە هەتا ٢,٥٠٠م+",
+                stat_2_title: "بەڕێڤەبرن",
+                stat_2_desc: "قەزایا مێرگەسۆرێ، هەولێر",
+                geo_list_title: "تایبەتمەندیێن سەرەکییێن جوگرافی",
+                geo_feat_1: "دۆل و کەنارێن ڕوبارێ زێیێ مەزن",
+                geo_feat_2: "زنجیرەچیایێ برادۆستێ و سنوورێن وێ",
+                geo_feat_3: "گۆمێن سروشتی (بیرک) و دارستانێن بەڕووی",
+                geo_feat_4: "یاسایا سەدان سالی یا پاراستنا ئاژەلێن چیایی",
+                places_tag: "شوێنەوار و دیرۆک",
+                places_title: "جهێن دیرۆکییێن بارزانێ",
+                places_subtitle: "مۆنۆمێنت و شوێنەوارێن کو میراتا کەڤن و قوربانیدانا سەردەمێ نوی دیار دکەن.",
+                village_title: "گوندێ بارزانێ",
+                village_badge: "هاتە وێرانکرن، بەلێ چۆک دانەدا",
+                village_p1: "بارزان دکەڤیتە قەزایا مێرگەسۆرێ یا پارێزگەها هەولێرێ، ل کەنارێ باکوورێ ڕوبارێ زێیێ مەزن. ئەگەر چ گوندەکێ بچووکە ژی، د دیرۆکا کوردادا جهەکێ مەزن هەی. د ناڤبەرا سالێن ١٨٩٢ و ١٩٨٧دا، ئەڤ گوند ١٦ جاران هاتە داگیرکرن یان سوتن.",
+                village_p2: "د سەردەمێ ڕژێما سەددام حوسێنیدا، بارزان گەلەک جاران ب فڕۆکێن جەنگی هاتە بۆمبەبارانکرن و ڕژێمێ هەول دا ژ سەر نەخشێ بسڕیت. پشتی هێرشا دوماهیێ د سالا ١٩٨٦دا، بەرەک ل سەر بەرەکی نەما و گوند ل گەل ئەردی هاتە تەختکرن. نوکە بارزان بوویە ناڤەندەک کو هەمی ئایین و هەمی چین و توێژان ل ژێر چەترەکێدا کۆم دکەت.",
+                domes_title: "مانایا سێ گومبەزان",
+                domes_badge: "تەلارسازیا مۆزەخانێ",
+                domes_p1: "سێ گومبەزێن مۆزەخانەیا مۆنۆمێنتا نیشتمانیا بارزانێ دو مانایێن وان هەنە. یەکەم: کوردستان ب سەر چار پارچەیاندا هاتیە دابەشکرن، و ئەڤ سێ گومبەز هێمایا سێ پارچێن دی نە ل تورکیا، سووریا و ئێرانێ. ب شێوەیەکی هاتینە دیزاینکرن کو ڕوویێ وان ل ئالایێ کوردستانێ بیت.",
+                domes_p2: "دووەم: هێمایا وان سێ ئایینانە کو ل بارزانێ پێکڤە ژیاینە. جوو، مەسیحی و موسڵمان پال ب پالا هەڤدو ژیاینە، و ل بارزانێ ژ هەمی تشتان گرنگتر مرۆڤایەتی و دۆستایەتی بوو.",
+                place_1_title: "مۆنۆمێنتا نیشتمانیا بارزانێ",
+                place_1_badge: "مۆزەخانە و مۆنۆمێنت",
+                place_1_desc: "ل دلێ گوندێ بارزانێ یە، مۆنۆمێنتا نیشتمانیا بارزانێ مۆزەخانە و ناڤەندەکێ کولتووری یێ مەزنە کو تایبەتە بۆ تۆمارکرنا ژیان، خەبات و ڕێبازا سەرکردەیێن مەزنێن کورد مەلا مستەفا بارزانی و ئیدریس بارزانی. وەک ئەرشیڤەکا دیرۆکی و پەروەردەیی، ئەڤ مۆزەخانە بەلگەنامە، وێنەیێن دیرۆکی، تشتێن تایبەت و شوێنەوارێن گرنگ د خوەدا دپارێزیت کو قۆناغێن یەکلاکەرێن بزاڤا ڕزگاریخوازا نەتەوەیی یا کورد و خوەڕاگریا نەبڕیای ڤەدگێڕن.",
+                place_2_title: "مۆنۆمێنتا جینۆسایدا بارزانییان",
+                place_2_badge: "مۆنۆمێنتا ئەنفالێ و گۆرستان",
+                place_2_desc: "مۆنۆمێنتا جینۆسایدا بارزانییان ئارامگەه و جهێ ڕێزلێنانا نێزیکی ٨,٠٠٠ قوربانییێن بارزانییە ژ هێرشا ئەنفالا ١٩٨٣. ئەڤ جهـ بیرهاتنا هەڤبەشا قوربانیدانا وان دپارێزیت و ڤەگوهاستنا ب زۆر و کوشتنا خەلکێ بێتاوان ژ لایێ ڕژێما بەری ڤە بەلگە دکەت، دا بیرا وان ل نەوەیێن داهاتی و سەرەدانکەرێن هەمی جیهانێ ب زیندی بمینیت.",
+                map_section_title: "جهێ گوندێ بارزانێ",
+                geno_badge: "تەمموز – ئابا ١٩٨٣ • چ جاران ناهێتە ژبیرکرن",
+                geno_title: "جینۆسایدا بارزانییان (ئەنفال)",
+                geno_p1: "سپێدەیا ٣١ی تەمموزا ١٩٨٣، هێزێن سەربازییێن بەعسێ دەورا گوندێن بارزانییان گرتن. د هەڵمەتەکا پاقژکرنا ڕەگەزی دا، هەر نێرەک ژ تەمەنێ ١٢ هەتا ٨٠ سالی هاتە دەستگیرکرن.",
+                geno_p2: "نێزیکی ٨,٠٠٠ خەلکێ بێتاوان بۆ زیندانێن بیابانا باشوورێ عێراقێ (وەک نوگرە سەلمان و بوسەیە) هاتنە ڤەگوهاستن و ب کۆم هاتنە کوشتن.",
+                geno_p3: "ژنێن بارزانێ ب خوەڕاگریەکا مەزن ڤە نەوەیەکێ نوی پەروەردە کر و بیرهاتنا قوربانییان پاراست هەتا دەمێ زڤڕینا تەرمێن وان.",
+                shan_tag: "میراتا پێشینان",
+                shan_title: "ئەشکەفتا شانەدەرێ",
+                shan_subtitle: "شوێنەوارەکێ جیهانی یێ ناڤدار کو ل چیایێن برادۆستێ یە و دڕوانیتە دۆلا زێیێ مەزن.",
+                shan_heading: "ڕازێن کەڤن و مرۆڤدۆستیا نیاندەرتالان",
+                shan_p1: "ئەشکەفتا شانەدەرێ د سەدەیا بیستێدا ژ لایێ ڕالف سۆلەکییڤە هاتە هەڵکەندن، و چینێن شوێنەواری یێن دەولەمەند ژ زێدەتر ٦٥,٠٠٠ سالان ئاشکرا کرن، کو بنەمایەکێ دیرۆکا مرۆڤایەتیێیە.",
+                shan_p2: "ئەشکەفتێ چەند ئێسکەپەیکەرێن نیاندەرتالی دەرخستن کو تێگەهشتنا مە ژ هەلسوکەفت و سۆزا مرۆڤێ کەڤن گوهارت.",
+                shan_item_1_title: "ناشتنا گوڵان (شانەدەر IV)",
+                shan_item_1_desc: "شیکارییا تۆزا گوڵان سەلماند کو نیاندەرتالان مرییێن خوە ب گوڵێن چیایی ڤەشارتینە، کو نیشانا قووڵاهیا سۆز و باوەرییێیە.",
+                shan_item_2_title: "سۆز و چاڤدێریا کەڤن",
+                shan_item_2_desc: "ئێسکەپەیکەرێن وەک 'شانەدەر I' برینێن قورسێن چاکبووی نیشان دان، کو دیار دکەت جڤاکێ کەڤن چاڤدێریا بریندارێن خوە کرییە.",
+                coex_tag: "بهایێن زیندی",
+                coex_title: "پێکڤەژیانا ئایینی و ئەخلاقێ ژینگەهێ",
+                coex_subtitle: "یاسایەکا جڤاکی یا سەدان سالی کو جۆراوجۆریا مرۆڤی و سروشتی دپارێزیت.",
+                coex_banner_title: "ڕێککەفتن د چیایێن زاگرۆسێدا",
+                coex_banner_desc: "بۆ گەلەک نەوەیان، موسڵمان، مەسیحی و جوو د گوندێن بارزانێدا وەک بێدیال و ڕێزان پێکڤە ژیاینە و ڕێز ل هەڤدو گرتینە.",
+                faith_1_title: "میراتا ئیسلامی و تەکیە",
+                faith_1_desc: "بارزان وەک ناڤەندەکێ ڕۆحی، پەروەردە و هاریکاریا جڤاکی هاتیە ناسین.",
+                faith_2_title: "کۆمەلگەهێن مەسیحی",
+                faith_2_desc: "خێزانێن ئاشووری و کلدانی پەیوەندییەکا دیرۆکیا قووڵ ل گەل خەلکێ ناڤچێ هەبوو.",
+                faith_3_title: "میراتا کوردێن جووی",
+                faith_3_desc: "کۆمەلگەهێن کوردێن جووی بۆ سەدان سالان د دۆلێن بارزانێدا ب ئاشتی پێکڤە ژیاینە.",
+                cult_tag: "کولتوور و فۆلکلۆر",
+                cult_title: "کولتوور و پاراستنا ژینگەهێ یا بارزانی",
+                cult_subtitle: "یاسایا ژینگەهی یا کەڤن، موزیکا فۆلکلۆری و میراتا دەولەمەند.",
+                cult_1_title: "یاسایا ژینگەهی یا سەدان سالی",
+                cult_1_desc: "گەلەک بەری پاراستنا ژینگەهێ یا سەردەمی، سەرکردایەتیا بارزانێ د سەردەمێ شێخ عەبدولسەلام بارزانیدا یاسایێن توند دانان بۆ قەدەغەکرنا بڕینا دارا و ڕاڤکرنا ئاژەلێن چیایی.",
+                cult_2_title: "شەمشۆل (شمشالا کوردی)",
+                cult_2_desc: "شەمشۆل ئامیرەکێ فۆلکلۆری یێ کوردییە (شمشالا ب هەڤا) کو ب قووڵی د فۆلکلۆرا چیایان دا ڕەگ داکوتایە و چیرۆکێن خوەڕاگریێ ڤەدگێڕیت.",
+                cult_3_title: "ڕۆژا جلوبەرگێن کوردی (١٠ی ئادارێ)",
+                cult_3_desc: "هەر سالەکێ د ١٠ی ئادارێدا، ئەڤ ڕۆژا فەرمی دهێتە ب جهئینان، کو تێدا گەنج و پیر ب شانازیێ جلوبەرگێن کوردی دکەنە بەر.",
+                gal_tag: "ئەرشیڤا وێنەیان",
+                gal_title: "ئەرشیڤا وێنەیان",
+                gal_subtitle: "کۆمەکا وێنەیان کو دیمەنێن سروشت، ژیانا کێوی و میراتا بارزانێ پێشکێش دکەن.",
+                cap_1: "پەزێ کێوی",
+                cap_1_sub: "ئاژەلێ پارێزراو",
+                cap_2: "لووتکەیێن بەفرینێن زاگرۆسێ",
+                cap_2_sub: "لووتکەیێن چیایی",
+                cap_3: "گوڵا شیلێرێ یا دەگمەن",
+                cap_3_sub: "ڕووەکێ بەهارێ",
+                cap_4: "دۆل و مێرگێن بەهارێ",
+                cap_4_sub: "قەزایا مێرگەسۆرێ",
+                cap_5: "گۆمێن سروشتی (بیرک)",
+                cap_5_sub: "بلندایی",
+                cap_6: "لالەیێن سووری یێن کێوی",
+                cap_6_sub: "میراتا چیایی",
+                cap_7: "ئاسۆیا چیایان",
+                cap_7_sub: "دیمەنێ سروشتی",
+                cap_8: "لووتکە و ڕەوەزێن چیایان",
+                cap_8_sub: "دیمەنێ سروشتی",
+                cap_9: "لووتکەیێن کەسک",
+                cap_9_sub: "دیمەنێ سروشتی",
+                cap_10: "مێرگێن بەهارێ",
+                cap_10_sub: "دیمەنێ سروشتی",
+                cap_11: "دارستانا بەفرین",
+                cap_11_sub: "دیمەنێ سروشتی",
+                cap_12: "ئەسمانێ هەوری",
+                cap_12_sub: "دیمەنێ سروشتی",
+                cap_13: "دیمەنێ سپێدەیێ",
+                cap_13_sub: "دیمەنێ سروشتی",
+                cap_14: "دۆلا ڕوبارێ",
+                cap_14_sub: "دیمەنێ سروشتی",
+                cap_15: "بزنا کێوی د دارستانێدا",
+                cap_15_sub: "ژیانا کێوی",
+                cap_16: "ماری چیایی",
+                cap_16_sub: "ژیانا کێوی",
+                cap_17: "مۆنۆمێنتا بیرهاتنێ",
+                cap_17_sub: "میراتا بیرهاتنێ",
+                cap_18: "مۆزایک",
+                cap_18_sub: "میراتا بیرهاتنێ",
+                cap_19: "ئالایێ کوردستانێ",
+                cap_19_sub: "هێمایا نیشتمانی",
+                about_tag: "زانیاریێن پڕۆژەی",
+                about_title: "دەربارەی ئەرشیڤا بارزانێ",
+                about_subtitle: "بەلگەکرنا چیرۆکا وەلاتی ب ڕێکا نویکرنا دیجیتالی.",
+                about_heading: "پاراستنا بیرهاتنا کولتووری",
+                about_p1: "ئەرشیڤا بارزانێ هاتیە چێکرن بۆ پاراستن و گەهاندنا میراتا دیرۆکی، ژینگەهی و کولتووریا دەولەمەندا بارزانێ. ئارمانج ئەوە ب ڕێکا تەکنەلۆجیایێ دیرۆک و نەریتێن مە بۆ توێژەر، قوتابی و خەلکێ جیهانێ بپارێزین.",
+                about_p2: "ب زمانێن کوردی (سۆرانی و بادینی)، ئینگلیزی، تورکی و عەرەبی بەردەستە.",
+                about_badge_title: "چێکەرێ پڕۆژەی",
+                about_badge_desc: "ئەڤ ماڵپەر ژ لایێ عمران عزەت حسکۆ، قوتابیێ بەشێ IT د پەیمانگەها ئاگا یا ناحکومی (Aga Non-Governmental Institute)، هاتیە چێکرن بۆ پاراستنا کولتوور و دیرۆکا مە.",
+                about_badge_sub: "© ٢٠٢٦ ئەرشیڤا بارزانێ — چیرۆکا وەلاتەکی.",
+                footer_slogan: "چیرۆکا وەلاتەکی",
+                footer_rights: "© ٢٠٢٦ ئەرشیڤا بارزانێ. هەمی ماف پارێزراون."
             }
         };
 
         function setLanguage(lang) {
             const dict = translations[lang] || translations.en;
             const htmlEl = document.documentElement;
-            htmlEl.setAttribute('lang', lang);
-            htmlEl.setAttribute('dir', (lang === 'ku' || lang === 'ar') ? 'rtl' : 'ltr');
+            htmlEl.setAttribute('lang', lang === 'bd' ? 'kmr' : lang);
+            htmlEl.setAttribute('dir', (lang === 'ku' || lang === 'bd' || lang === 'ar') ? 'rtl' : 'ltr');
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -2372,6 +2549,7 @@
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('onclick').includes(`'${lang}'`));
             });
+            if (window.updateListenButtons) window.updateListenButtons(lang);
         }
 
         function toggleMobileMenu() {
@@ -2398,6 +2576,84 @@
                 document.getElementById('lightbox').classList.remove('active');
             }
         });
+
+
+        // Listen: reads each section aloud with the browser's own voice (tr, en, ar only)
+        (function () {
+            if (!('speechSynthesis' in window)) return;
+            const VOICE_LANG = { en: 'en', tr: 'tr', ar: 'ar' };
+            const LABELS = {
+                en: ['🔊 Listen', '⏹ Stop'],
+                tr: ['🔊 Dinle', '⏹ Durdur'],
+                ar: ['🔊 استمع', '⏹ إيقاف']
+            };
+            let currentLang = 'en';
+            let playingBtn = null;
+
+            function pickVoice(code) {
+                const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(code));
+                if (!voices.length) return null;
+                return voices.find(v => /natural|online/i.test(v.name)) || voices[0];
+            }
+            function stopAll() {
+                speechSynthesis.cancel();
+                if (playingBtn) { playingBtn.classList.remove('playing'); playingBtn = null; }
+                refresh();
+            }
+            function sectionTexts(section, dict) {
+                const out = [];
+                section.querySelectorAll('[data-i18n]').forEach(el => {
+                    if (el.closest('button, a, .listen-btn, .gallery-grid')) return;
+                    const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (t) out.push(t);
+                });
+                return out;
+            }
+            function play(btn) {
+                const code = VOICE_LANG[currentLang];
+                if (!code) return;
+                stopAll();
+                const texts = sectionTexts(btn.closest('section'));
+                const voice = pickVoice(code);
+                playingBtn = btn;
+                btn.classList.add('playing');
+                refresh();
+                texts.forEach((t, i) => {
+                    const u = new SpeechSynthesisUtterance(t);
+                    u.lang = voice ? voice.lang : code;
+                    if (voice) u.voice = voice;
+                    u.rate = 0.95;
+                    if (i === texts.length - 1) u.onend = u.onerror = () => {
+                        if (playingBtn === btn) { btn.classList.remove('playing'); playingBtn = null; refresh(); }
+                    };
+                    speechSynthesis.speak(u);
+                });
+            }
+            function refresh() {
+                const labels = LABELS[currentLang];
+                document.querySelectorAll('.listen-btn').forEach(b => {
+                    if (!labels) { b.hidden = true; return; }
+                    b.hidden = false;
+                    b.textContent = b.classList.contains('playing') ? labels[1] : labels[0];
+                });
+            }
+            ['home','history','geography','places','genocide','tourism','coexistence','culture','gallery','about'].forEach(id => {
+                if (id === 'home') return;
+                const container = document.querySelector('#' + id + ' .container');
+                if (!container) return;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'listen-btn';
+                b.addEventListener('click', () => (playingBtn === b ? stopAll() : play(b)));
+                container.insertBefore(b, container.firstChild);
+            });
+            window.updateListenButtons = function (lang) {
+                currentLang = lang;
+                stopAll();
+            };
+            speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', refresh);
+            refresh();
+        })();
 
         // Content appears while scrolling
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
