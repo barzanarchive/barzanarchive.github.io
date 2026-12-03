@@ -1046,6 +1046,12 @@
         .map-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
         .map-card h4 { color: var(--dark-green); font-size: 1.05rem; }
         .map-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
+        .map-card-media { position: relative; }
+        .map-card-media img { display: block; }
+        .photo-credit { position: absolute; left: 8px; bottom: 6px; font-size: 0.68rem; color: #fff; background: rgba(0,0,0,0.5); padding: 2px 7px; border-radius: 10px; direction: ltr; }
+        .bz-credit { display: block; font-size: 0.68rem; color: #666; margin-top: 3px; }
+        .map-card-ph { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 42px; background: linear-gradient(135deg, var(--dark-green), #2f6b4f); }
+        @media (max-width: 640px) { .map-card-ph { height: 110px; } }
         .bz-pin { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 20px; }
         .bz-pop { width: 230px; }
         .bz-pop img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
@@ -1083,6 +1089,15 @@
         .section-bg-dark .listen-btn { color: #fff; }
         .section-bg-dark .listen-btn:hover, .section-bg-dark .listen-btn.playing { color: var(--dark-green); }
         .listen-btn[hidden] { display: none; }
+
+        .listen-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 auto 22px; }
+        .listen-row[hidden] { display: none; }
+        .listen-row .listen-btn { display: inline-block; margin: 0 !important; }
+        .voice-select { max-width: 210px; border: 1px solid var(--gold); background: #fff; color: var(--dark-green); border-radius: 20px; padding: 7px 10px; font: inherit; font-size: 0.8rem; }
+        .voice-select[hidden] { display: none; }
+        .listen-note { flex-basis: 100%; text-align: center; font-size: 0.85rem; color: #8a3b2e; background: #fff6f3; border-radius: 10px; padding: 8px 12px; max-width: 460px; }
+        .listen-note[hidden] { display: none; }
+        @media (max-width: 640px) { .listen-row { margin-bottom: 14px; } }
         #tourism .memorial-gallery img { width: 100%; height: 230px; object-fit: cover; }
     
         /* ===== Mobile polish (phones) ===== */
@@ -1770,6 +1785,14 @@
                         <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.915,44.0419" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
                     </div>
                 </div>
+                <div class="map-card" data-place="mergasor">
+                    <div class="map-card-media"><img src="images/mergasor.jpg" alt="Mergasor in winter" loading="lazy"><span class="photo-credit">© Karwan Ghiyaye</span></div>
+                    <div class="map-card-body">
+                        <h4 data-i18n="map_t6">Mergasor</h4>
+                        <p data-i18n="map_p6">The district seat of Mergasor District in Erbil Governorate. Barzan is one of its five subdistricts, together with Goratu, Ble, Piran and Shirawan Mezn.</p>
+                        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.84069,44.30229" target="_blank" rel="noopener" data-i18n="map_directions">Directions (Google Maps)</a>
+                    </div>
+                </div>
                 <div class="map-card" data-place="shanidar">
                     <img src="images/shanidar-cave.jpg" alt="Shanidar Cave" loading="lazy">
                     <div class="map-card-body">
@@ -1882,6 +1905,8 @@
                 tour_subtitle: "The Barzan region has many tourist places; these are the three most prominent, visited by large numbers of people.",
                 map_btn: "View on Google Maps",
                 install_app: "Install the App",
+                map_t6: "Mergasor",
+                map_p6: "The district seat of Mergasor District in Erbil Governorate. Barzan is one of its five subdistricts, together with Goratu, Ble, Piran and Shirawan Mezn.",
                 memorial_open: "The Barzani National Memorial in Barzan was inaugurated on Thursday, 11 May 2023. Masoud Barzani received the guests and delivered the main speech; the ceremony was attended by Iraqi President Abdul Latif Rashid, Prime Minister Mohammed Shia' al-Sudani, Parliament Speaker Mohamed al-Halbousi, Kurdistan Region leaders and diplomatic delegations. (Sources: Rudaw and Kurdistan24, 11 May 2023.)",
                 memorial_info: "The Barzani National Memorial complex includes a museum, an art gallery, a library and e-library, a mosque, an auditorium and seminar rooms, and a cafeteria. The museum displays the clothing, personal tools and belongings of Mullah Mustafa Barzani and Idris Barzani, and a large mosaic mural at the entrance tells the story of Mustafa Barzani's struggle. A 3D virtual tour is available on the memorial's website. (Sources: Rudaw, 11 May 2023; bnm.krd.)",
                 mustafa_bio: "Mustafa Barzani (Mullah Mustafa Barzani) was born on 14 March 1903 in Barzan and died on 1 March 1979 in Washington, D.C., where he was being treated for lung cancer. He was elected president of the Kurdistan Democratic Party at its first congress in Baghdad on 16 August 1946. He served as defence minister and army commander of the Republic of Mahabad, declared in December 1945, lived in exile in Iran and the Soviet Union from 1945 to 1958 and returned to Iraq in October 1958. After leaving Iraq on 23 March 1975 he lived near Tehran until his death. (Source: Wikipedia.)",
@@ -2072,6 +2097,8 @@
                 tour_subtitle: "شوێنە گەشتیارییەکانی دەڤەری بارزان زۆرن، بەڵام ئەمانە سێ دیارترین شوێنی گەشتیاریی دەڤەرەکەن کە خەڵکێکی زۆر سەردانیان دەکەن.",
                 map_btn: "لە نەخشەی گووگڵ ببینە",
                 install_app: "ئەپەکە دابەزێنە",
+                map_t6: "مێرگەسۆر",
+                map_p6: "ناوەندی قەزای مێرگەسۆرە لە پارێزگای هەولێر. بارزان یەکێکە لە پێنج ناحیەکەی، لەگەڵ گۆڕەتو و بلێ و پیران و شیراوان مەزن.",
                 memorial_open: "مۆنۆمێنتی نیشتمانیی بارزانی لە ڕۆژی پێنجشەممە ١١ی ئایاری ٢٠٢٣ لە بارزان کرایەوە. مەسعود بارزانی پێشوازیی لە میوانەکان کرد و وتاری سەرەکی پێشکەش کرد؛ سەرۆکی عێراق عەبدولەتیف ڕەشید، سەرۆک وەزیران محەمەد شیاع سودانی، سەرۆکی پەرلەمان محەمەد حەلبووسی، بەرپرسانی هەرێمی کوردستان و شاندی دیپلۆماسی بەشدار بوون. (سەرچاوە: ڕووداو و کوردستان٢٤، ١١ی ئایاری ٢٠٢٣.)",
                 memorial_info: "کۆمپلێکسی مۆنۆمێنتی نیشتمانیی بارزانی مۆزەخانە، گالەری هونەری، کتێبخانە و کتێبخانەی ئەلیکترۆنی، مزگەوت، هۆڵی کۆنفرانس و ژووری سیمینار و کافتریای تێدایە. مۆزەخانەکە جلوبەرگ و کەلوپەلی تایبەتی مەلا مستەفا بارزانی و ئیدریس بارزانی پیشان دەدات، و مۆزایکێکی گەورە لە دەروازەکەدا چیرۆکی خەباتی مستەفا بارزانی دەگێڕێتەوە. هەروەها گەشتێکی دیجیتاڵیی سێ ڕەهەندی لە ماڵپەڕی مۆنۆمێنتەکەدا هەیە. (سەرچاوە: ڕووداو، ١١ی ئایاری ٢٠٢٣؛ bnm.krd.)",
                 mustafa_bio: "مستەفا بارزانی (مەلا مستەفا بارزانی) لە ١٤ی ئاداری ١٩٠٣ لە بارزان لەدایک بوو و لە ١ی ئاداری ١٩٧٩ لە واشنتۆن کۆچی دوایی کرد، کە لەوێ چارەسەری شێرپەنجەی سییەکانی دەکرد. لە یەکەم کۆنگرەی پارتی دیموکراتی کوردستان لە بەغدا لە ١٦ی ئابی ١٩٤٦ کرا بە سەرۆکی پارتی. لە کۆماری مەهاباد (کە لە کانوونی یەکەمی ١٩٤٥ ڕاگەیەندرا) وەزیری بەرگری و فەرماندەی سوپای کورد بوو؛ لە نێوان ١٩٤٥ و ١٩٥٨ لە ئێران و یەکێتیی سۆڤیەت لە دوورخراوەیی ژیا و لە تشرینی یەکەمی ١٩٥٨ گەڕایەوە عێراق. لە ٢٣ی ئاداری ١٩٧٥ عێراقی بەجێهێشت و تا کۆچی دوایی لە نزیک تاران ژیا. (سەرچاوە: ویکیپیدیا.)",
@@ -2262,6 +2289,8 @@
                 tour_subtitle: "Barzan bölgesinde pek çok turistik yer vardır; çok sayıda insanın ziyaret ettiği en öne çıkan üçü şunlardır.",
                 map_btn: "Google Haritalar'da Gör",
                 install_app: "Uygulamayı Yükle",
+                map_t6: "Mergasor (Mêrgasûr)",
+                map_p6: "Erbil iline bağlı Mergasor ilçesinin merkezi. Barzan, Goratu, Ble, Piran ve Şirawan Mezn ile birlikte ilçenin beş nahiyesinden biridir.",
                 memorial_open: "Barzani Ulusal Anıtı, 11 Mayıs 2023 Perşembe günü Barzan'da düzenlenen törenle açıldı. Mesud Barzani konukları karşıladı ve ana konuşmayı yaptı; törene Irak Cumhurbaşkanı Abdüllatif Raşid, Başbakan Muhammed Şiya es-Sudani, Meclis Başkanı Muhammed el-Halbusi, Kürdistan Bölgesi yetkilileri ve yabancı heyetler katıldı. (Kaynak: Rudaw ve Kurdistan24, 11 Mayıs 2023.)",
                 memorial_info: "Barzani Ulusal Anıtı kompleksinde bir müze, sanat galerisi, kütüphane ve e-kütüphane, cami, konferans salonu ve seminer odaları ile kafeterya bulunur. Müzede Molla Mustafa Barzani ve İdris Barzani'nin giysileri, kişisel eşyaları sergilenir; girişteki büyük mozaik pano Mustafa Barzani'nin mücadelesini anlatır. Anıtın internet sitesinde 3 boyutlu sanal gezi de vardır. (Kaynak: Rudaw, 11 Mayıs 2023; bnm.krd.)",
                 mustafa_bio: "Mustafa Barzani (Molla Mustafa Barzani), 14 Mart 1903'te Barzan'da doğdu; 1 Mart 1979'da akciğer kanseri tedavisi gördüğü Washington'da öldü. 16 Ağustos 1946'da Bağdat'ta toplanan ilk kongrede Kürdistan Demokrat Partisi'nin başkanı seçildi. Aralık 1945'te ilan edilen Mahabad Cumhuriyeti'nde savunma bakanı ve ordu komutanıydı; 1945–1958 arasında İran ve Sovyetler Birliği'nde sürgünde yaşadı, Ekim 1958'de Irak'a döndü. 23 Mart 1975'te Irak'tan ayrıldı ve ölümüne kadar Tahran yakınlarında yaşadı. (Kaynak: Wikipedia.)",
@@ -2452,6 +2481,8 @@
                 tour_subtitle: "الأماكن السياحية في منطقة بارزان كثيرة، وهذه أبرز ثلاثة منها يزورها عدد كبير من الناس.",
                 map_btn: "عرض على خرائط Google",
                 install_app: "تثبيت التطبيق",
+                map_t6: "ميركسور",
+                map_p6: "مركز قضاء ميركسور في محافظة أربيل. وتُعد بارزان إحدى نواحيه الخمس إلى جانب غوراتو وبلي وبيران وشيراوان مزن.",
                 memorial_open: "افتُتح النصب الوطني البارزاني في بارزان يوم الخميس 11 أيار 2023. استقبل مسعود بارزاني الضيوف وألقى الكلمة الرئيسية، وحضر الحفل رئيس العراق عبد اللطيف رشيد ورئيس الوزراء محمد شياع السوداني ورئيس البرلمان محمد الحلبوسي ومسؤولو إقليم كوردستان ووفود دبلوماسية. (المصدر: رووداو وكوردستان24، 11 أيار 2023.)",
                 memorial_info: "يضم مجمّع النصب الوطني البارزاني متحفاً ومعرضاً فنياً ومكتبة ومكتبة إلكترونية ومسجداً وقاعة محاضرات وقاعات ندوات ومقهى. يعرض المتحف ملابس وأدوات وأغراض الملا مصطفى البارزاني وإدريس البارزاني، ويروي جدار الفسيفساء الكبير عند المدخل قصة نضال مصطفى البارزاني. كما تتوفر جولة افتراضية ثلاثية الأبعاد على موقع النصب. (المصدر: رووداو، 11 أيار 2023؛ bnm.krd.)",
                 mustafa_bio: "وُلد مصطفى البارزاني (الملا مصطفى البارزاني) في 14 آذار 1903 في بارزان، وتوفي في 1 آذار 1979 في واشنطن حيث كان يتلقى العلاج من سرطان الرئة. انتُخب رئيساً للحزب الديمقراطي الكوردستاني في مؤتمره الأول في بغداد بتاريخ 16 آب 1946. شغل منصب وزير الدفاع وقائد الجيش الكوردي في جمهورية مهاباد التي أُعلنت في كانون الأول 1945، وعاش في المنفى في إيران والاتحاد السوفييتي بين 1945 و1958 وعاد إلى العراق في تشرين الأول 1958. غادر العراق في 23 آذار 1975 وعاش قرب طهران حتى وفاته. (المصدر: ويكيبيديا.)",
@@ -2642,6 +2673,8 @@
                 tour_subtitle: "د دەڤەرا بارزانێدا جهێن گەشتیاری گەلەک هەنە، بەلێ ئەڤ سێ ژ هەمیان دیارترن و خەلکەکێ گەلەک سەرەدانا وان دکەت.",
                 map_btn: "د نەخشەیا گووگلێدا ببینە",
                 install_app: "ئەپی دابەزینە",
+                map_t6: "مێرگەسۆر",
+                map_p6: "ناڤەندا قەزایا مێرگەسۆرێیە د پارێزگەها هەولێرێدا. بارزان یەکە ژ پێنج ناحیێن وێ، ل گەل گۆڕەتو، بلێ، پیران و شیراوان مەزن.",
                 memorial_open: "مۆنۆمێنتا نیشتمانیا بارزانی ڕۆژا پێنجشەمبێ ١١ی ئایارا ٢٠٢٣ ل بارزانێ هاتە ڤەکرن. مەسعود بارزانی پێشوازی ل میڤانان کر و ئاخفتنا سەرەکی پێشکێش کر؛ سەرۆکێ عێراقێ عەبدولڵەتیف ڕەشید، سەرۆک وەزیران محەمەد شیاع سودانی، سەرۆکێ پەرلەمانی محەمەد حەلبووسی، بەرپرسێن هەرێما کوردستانێ و شاندێن دیپلۆماسی ئامادە بوون. (ژێدەر: ڕووداو و کوردستان٢٤، ١١ی ئایارا ٢٠٢٣.)",
                 memorial_info: "کۆمپلێکسا مۆنۆمێنتا نیشتمانیا بارزانی مۆزەخانە، گالەریا هونەری، کتێبخانە و کتێبخانەیا ئەلیکترۆنی، مزگەفت، هۆلا کۆنفرانسێ و ژوورێن سیمینارێ و کافتریایێ د خوەدا دپارێزیت. مۆزەخانە جلوبەرگ و کەلوپەلێن تایبەت یێن مەلا مستەفا بارزانی و ئیدریس بارزانی نیشان ددەت، و مۆزایکەکا مەزن ل دەرگەهی چیرۆکا خەباتا مستەفا بارزانی ڤەدگێڕیت. هەروەسا گەشتەکا دیجیتالا سێ ڕەهەندی ل سەر ماڵپەرا مۆنۆمێنتێ هەیە. (ژێدەر: ڕووداو، ١١ی ئایارا ٢٠٢٣؛ bnm.krd.)",
                 mustafa_bio: "مستەفا بارزانی (مەلا مستەفا بارزانی) د ١٤ی ئادارا ١٩٠٣ ل بارزانێ ژ دایک بوو و د ١ی ئادارا ١٩٧٩ ل واشنتۆنێ کۆچا دوایێ کر، کو ل وێرێ چارەسەریا شێرپەنجەیا سییان دکر. د کۆنگرەیا یەکەمی یا پارتیا دیموکراتا کوردستانێ ل بەغدا د ١٦ی ئابا ١٩٤٦ هاتە هەلبژارتن بۆ سەرۆکێ پارتیێ. د کۆمارا مەهابادێدا (کو د کانوونا یەکەم ١٩٤٥ هاتە ڕاگەهاندن) وەزیرێ بەرگرییێ و فەرماندارێ سوپایێ کورد بوو؛ ژ ١٩٤٥ هەتا ١٩٥٨ د ئێران و یەکێتیا سۆڤیەتێدا د دوورخستنێدا ژیا و د تشرینا یەکەم ١٩٥٨ زڤڕییەڤە عێراقێ. د ٢٣ی ئادارا ١٩٧٥ عێراق هێلا و هەتا کۆچا دوایێ نێزیکی تارانێ ژیا. (ژێدەر: ویکیپێدیا.)",
@@ -2882,22 +2915,34 @@
             let playingBtn = null;
 
             const MALE = {
-                tr: ['ahmet', 'tolga', 'cem', 'emre', 'yusuf'],
-                en: ['guy', 'ryan', 'christopher', 'davis', 'andrew', 'brian', 'eric', 'roger', 'steffan', 'william', 'david', 'mark', 'james', 'daniel', 'alex', 'tony', 'jason', 'liam', 'thomas', 'aaron', 'arthur', 'fred', 'oliver', 'rishi', 'google uk english male'],
-                ar: ['hamed', 'shakir', 'salem', 'fahed', 'tarik', 'maged', 'naayf', 'omar', 'zariyah', 'majed', 'hoda_male']
+                tr: ['ahmet', 'tolga', 'cem', 'emre', 'yusuf', 'kerem', 'mehmet'],
+                en: ['guy', 'ryan', 'christopher', 'davis', 'andrew', 'brian', 'eric', 'roger', 'steffan', 'william', 'david', 'mark', 'james', 'daniel', 'alex', 'tony', 'jason', 'liam', 'thomas', 'aaron', 'arthur', 'fred', 'oliver', 'rishi', 'ethan', 'sam ', 'mitchell', 'prabhat', 'google uk english male', 'male'],
+                ar: ['hamed', 'shakir', 'salem', 'fahed', 'tarik', 'maged', 'naayf', 'omar', 'majed', 'bassel', 'jamal', 'rami', 'taim', 'moaz', 'laith', 'hamdan', 'khalid', 'abdullah', 'mohamed', 'male']
             };
-            const FEMALE_HINT = /female|woman|yelda|emel|zira|hazel|susan|aria|jenny|michelle|sonia|libby|samantha|karen|moira|tessa|fiona|victoria|salma|zariyah|hoda|laila|amina|fatima/i;
+            const FEMALE_HINT = /female|woman|yelda|emel|zira|hazel|susan|aria|jenny|michelle|sonia|libby|samantha|karen|moira|tessa|fiona|victoria|salma|zariyah|hoda|laila|amina|fatima|sana|noura|iman|amany|rana|reem|maryam|zeina|layla|nova|ava|emma|jane|joanna|kendra|kimberly|salli|ivy|amy|olivia|natasha|clara|ana|elvira|mia|sara|ruth|vicki|lucia|zoe/i;
+            const VOICE_NOTE = {
+                en: 'No male voice was found on this device. Pick a voice from the list, or try Microsoft Edge on a computer.',
+                tr: 'Bu cihazda erkek ses bulunamadı. Listeden bir ses seç ya da bilgisayarda Microsoft Edge dene.',
+                ar: 'لم يتم العثور على صوت رجالي على هذا الجهاز. اختر صوتاً من القائمة أو جرّب Microsoft Edge على الكمبيوتر.'
+            };
+            const AUTO_LABEL = { en: 'Auto (male voice)', tr: 'Otomatik (erkek ses)', ar: 'تلقائي (صوت رجالي)' };
+            const natural = v => /natural|neural|online/i.test(v.name);
+            const langVoices = code => speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(code));
+            const isMale = (v, code) => MALE[code].some(n => v.name.toLowerCase().includes(n)) && !FEMALE_HINT.test(v.name);
+            function savedVoice(code) { try { return localStorage.getItem('bz_voice_' + code) || ''; } catch (e) { return ''; } }
+            function saveVoice(code, name) { try { localStorage.setItem('bz_voice_' + code, name); } catch (e) {} }
 
+            // male voices only: a chosen voice, else a male Natural voice, else any male voice, else nothing
             function pickVoice(code) {
-                const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(code));
-                if (!voices.length) return { voice: null, male: false };
-                const isMale = v => MALE[code].some(n => v.name.toLowerCase().includes(n)) && !(/zariyah|salma/i.test(v.name) && code === 'ar');
-                const natural = v => /natural|neural|online/i.test(v.name);
-                const males = voices.filter(isMale);
+                const voices = langVoices(code);
+                const chosen = savedVoice(code);
+                if (chosen) {
+                    const v = voices.find(x => x.name === chosen);
+                    if (v) return { voice: v, male: true };
+                }
+                const males = voices.filter(v => isMale(v, code));
                 const best = males.find(natural) || males[0];
-                if (best) return { voice: best, male: true };
-                const nonFemale = voices.filter(v => !FEMALE_HINT.test(v.name));
-                return { voice: nonFemale.find(natural) || voices.find(natural) || nonFemale[0] || voices[0], male: false };
+                return { voice: best || null, male: !!best };
             }
 
             // ---- numbers, so voices say "sixty-five thousand" and not "sixty-five point zero zero zero"
@@ -2995,9 +3040,15 @@
                 }
                 return t.replace(/\s+/g, ' ').trim();
             }
+            // remove things a voice should not read: source notes in brackets, emojis, symbols
+            function clean(t) {
+                return t.replace(/\((?:Sources?|Kaynak|المصدر|المصادر|سەرچاوە|ژێدەر)[^)]*\)/gi, ' ')
+                        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}←-⇿⬀-⯿]/gu, ' ')
+                        .replace(/[“”«»"]/g, ' ').replace(/\s*[|•→]\s*/g, '. ');
+            }
             // join all texts of a section into smooth sentence-sized chunks (fewer pauses)
             function toChunks(parts, lang) {
-                const whole = parts.map(x => normalize(x, lang)).filter(Boolean)
+                const whole = parts.map(x => normalize(clean(x), lang)).filter(Boolean)
                     .map(x => /[.!?؟…:]$/.test(x) ? x : x + '.').join(' ');
                 const sentences = whole.split(/(?<=[.!?؟…])\s+/);
                 const chunks = [];
@@ -3027,40 +3078,80 @@
                 const code = VOICE_LANG[currentLang];
                 if (!code) return;
                 stopAll();
-                const chunks = toChunks(sectionTexts(btn.closest('section')), currentLang);
+                const row = btn.closest('.listen-row');
+                const note = row.querySelector('.listen-note');
                 const pick = pickVoice(code);
+                if (!pick.voice) {
+                    note.textContent = VOICE_NOTE[currentLang];
+                    note.hidden = false;
+                    return;
+                }
+                note.hidden = true;
+                const chunks = toChunks(sectionTexts(btn.closest('section')), currentLang);
                 playingBtn = btn;
                 btn.classList.add('playing');
                 refresh();
                 chunks.forEach((t, i) => {
                     const u = new SpeechSynthesisUtterance(t);
-                    u.lang = pick.voice ? pick.voice.lang : code;
-                    if (pick.voice) u.voice = pick.voice;
+                    u.lang = pick.voice.lang;
+                    u.voice = pick.voice;
                     u.rate = 1;
-                    u.pitch = pick.male ? 1 : 0.8;
+                    u.pitch = 1;
+                    u.volume = 1;
                     if (i === chunks.length - 1) u.onend = u.onerror = () => {
                         if (playingBtn === btn) { btn.classList.remove('playing'); playingBtn = null; refresh(); }
                     };
                     speechSynthesis.speak(u);
                 });
             }
+            function fillSelect(sel, code) {
+                const voices = langVoices(code);
+                const chosen = savedVoice(code);
+                sel.innerHTML = '';
+                const auto = document.createElement('option');
+                auto.value = '';
+                auto.textContent = AUTO_LABEL[currentLang];
+                sel.appendChild(auto);
+                voices.forEach(v => {
+                    const o = document.createElement('option');
+                    o.value = v.name;
+                    o.textContent = (natural(v) ? '★ ' : '') + v.name.replace(/^Microsoft\s+/i, '').replace(/\s+Online \(Natural\)/i, '').slice(0, 38);
+                    sel.appendChild(o);
+                });
+                sel.value = voices.some(v => v.name === chosen) ? chosen : '';
+                sel.hidden = voices.length < 2;
+            }
             function refresh() {
                 const labels = LABELS[currentLang];
-                document.querySelectorAll('.listen-btn').forEach(b => {
-                    if (!labels) { b.hidden = true; return; }
-                    b.hidden = false;
+                const code = VOICE_LANG[currentLang];
+                document.querySelectorAll('.listen-row').forEach(row => {
+                    const b = row.querySelector('.listen-btn');
+                    const sel = row.querySelector('.voice-select');
+                    if (!labels) { row.hidden = true; return; }
+                    row.hidden = false;
                     b.textContent = b.classList.contains('playing') ? labels[1] : labels[0];
+                    if (!b.classList.contains('playing')) fillSelect(sel, code);
                 });
             }
             ['home','history','geography','places','genocide','tourism','coexistence','culture','gallery','map','about'].forEach(id => {
                 if (id === 'home') return;
                 const container = document.querySelector('#' + id + ' .container');
                 if (!container) return;
+                const row = document.createElement('div');
+                row.className = 'listen-row';
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'listen-btn';
                 b.addEventListener('click', () => (playingBtn === b ? stopAll() : play(b)));
-                container.insertBefore(b, container.firstChild);
+                const sel = document.createElement('select');
+                sel.className = 'voice-select';
+                sel.setAttribute('aria-label', 'Voice');
+                sel.addEventListener('change', () => { saveVoice(VOICE_LANG[currentLang], sel.value); stopAll(); });
+                const note = document.createElement('p');
+                note.className = 'listen-note';
+                note.hidden = true;
+                row.append(b, sel, note);
+                container.insertBefore(row, container.firstChild);
             });
             window.updateListenButtons = function (lang) {
                 currentLang = lang;
@@ -3075,6 +3166,7 @@
         (function () {
             const PLACES = [
                 { id: 'village',  lat: 36.915,     lng: 44.0419,    t: 'village_title', d: 'map_p1', img: 'images/memorial-aerial.jpg', icon: '🏛️' },
+                { id: 'mergasor', lat: 36.84069,   lng: 44.30229,   t: 'map_t6',        d: 'map_p6', img: 'images/mergasor.jpg',       icon: '📍', credit: '© Karwan Ghiyaye' },
                 { id: 'shanidar', lat: 36.831593,  lng: 44.221083,  t: 'shan_title',    d: 'map_p2', img: 'images/shanidar-cave.jpg', icon: '⛰️' },
                 { id: 'zoragvan', lat: 36.845164,  lng: 44.0759879, t: 'tour_1_title',  d: 'map_p3', img: 'images/zurgvan.jpg',       icon: '💧' },
                 { id: 'rezan',    lat: 36.86175,   lng: 44.1218669, t: 'tour_2_title',  d: 'map_p4', img: 'images/rezan.jpg',         icon: '🌊' },
@@ -3086,7 +3178,7 @@
                 const d = translations[lang] || translations.en;
                 const e = translations.en;
                 const g = k => d[k] || e[k];
-                return '<div class="bz-pop" dir="' + (rtl(lang) ? 'rtl' : 'ltr') + '"><img src="' + p.img + '" alt="">' +
+                return '<div class="bz-pop" dir="' + (rtl(lang) ? 'rtl' : 'ltr') + '">' + (p.img ? '<img src="' + p.img + '" alt="">' + (p.credit ? '<small class="bz-credit">' + p.credit + '</small>' : '') : '') +
                     '<h4>' + g(p.t) + '</h4><p>' + g(p.d) + '</p>' +
                     '<a href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + g('map_directions') + '</a></div>';
             }
@@ -3168,6 +3260,7 @@
                 { id: 'meydanok', go: 'tourism', keys: ['tour_3_desc'], kw: ['meydanok', 'maydanok', 'مەیدانۆک', 'ميدانوك', 'newroz', 'nevruz', 'نەورۆز', 'نوروز', 'piknik', 'picnic', 'sayran', 'seyran', 'سەیران', 'سيران', 'ilkbahar', 'spring', 'بەهار', 'ربيع', '21 mart', '21 march'] },
                 { id: 'tourism', go: 'tourism', keys: ['tour_subtitle', 'tour_1_title', 'tour_2_title', 'tour_3_title'], kw: ['turist', 'tourist', 'tourism', 'gezi', 'ziyaret', 'visit', 'گەشت', 'سياح', 'سياحة', 'nereye gid', 'where to go'] },
                 { id: 'history', go: 'history', keys: ['history_subtitle', 'era_2_desc', 'era_3_desc'], kw: ['tarih', 'history', 'مێژوو', 'دیرۆک', 'تاريخ', 'sheikh', 'seyh', 'şeyh', 'شێخ', 'شيخ', 'abdul salam', 'abdulselam', 'tekke', 'tekiye', 'تەکیە', 'تكية', 'reform', 'islah', 'چاکسازی', 'اصلاح', 'إصلاح'] },
+                { id: 'mergasor', go: 'map', keys: ['map_p6'], kw: ['mergasor', 'mergasur', 'mêrgasûr', 'mergesor', 'ميركسور', 'مێرگەسۆر'] },
                 { id: 'geography', go: 'geography', keys: ['geo_p1', 'geo_p2', 'stat_1_desc'], kw: ['cografya', 'coğrafya', 'geography', 'جوگرافیا', 'جغرافيا', 'zab', 'zap', 'الزاب', 'iklim', 'climate', 'kis ', 'winter', 'كەشوهەوا', 'مناخ', 'mountain', 'bradost', 'برادۆست', 'برادوست', 'rakim', 'rakım', 'altitude', 'yukseklik', 'erbil', 'hewler', 'mergasor', 'ميركسور', 'مێرگەسۆر', 'nerede', 'where is'] },
                 { id: 'coexistence', go: 'coexistence', keys: ['coex_banner_desc', 'faith_2_desc', 'faith_3_desc'], kw: ['hristiyan', 'christian', 'musevi', 'yahudi', 'jewish', 'جوو', 'مسيحي', 'مەسیحی', 'کریستیان', 'يهودي', 'muslim', 'müslüman', 'موسڵمان', 'مسلم', 'religion', 'ئایین', 'coexist', 'birlikte', 'پێکەوەژیان', 'تعايش', 'din '] },
                 { id: 'culture', go: 'culture', keys: ['cult_1_desc', 'cult_2_desc', 'cult_3_desc'], kw: ['kultur', 'kültür', 'culture', 'folklor', 'folklore', 'semsol', 'şemşol', 'flute', 'ney', 'شەمشۆڵ', 'شمشال', 'kiyafet', 'kıyafet', 'clothes', 'clothing', 'جلوبەرگ', 'ملابس', '10 mart', '10 march', 'agac', 'ağaç', 'tree', 'ibex', 'dag keci', 'çevre', 'cevre', 'environment', 'ژینگە', 'بيئة', 'wildlife', 'yaban', 'ئاژەڵ'] },
